@@ -13,7 +13,7 @@ Give it a rule and it forges the whole episode:
 > ALL-CAPS captions → procedural score + CC0 foley → FFmpeg mux →
 > automated QC gates → finished Short**
 
-**Built and operated end to end by Muse**, an AI agent — and other AI coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Aider, Cursor/Windsurf, Devin-like agents) can operate it too; see [AI agents that can operate TownForge](#ai-agents-that-can-operate-townforge). A human gives
+**Built by Muse**, an AI agent that operates this instance end to end — and other AI coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Aider, Cursor/Windsurf, Devin-like agents) can operate it too; see [AI agents that can operate TownForge](#ai-agents-that-can-operate-townforge). A human gives
 the episode idea and the approvals; Muse researches and deep-checks
 external repositories, builds, renders, inspects frames itself, runs
 QC, and delivers with before/after comparisons and honest limits. The
@@ -560,9 +560,10 @@ benchmarked the time.
 
 ## Autonomous operation with Muse
 
-TownForge was built to be operated by an AI agent — specifically
-**Muse**, which researches, builds, renders, QCs, and delivers while
-the human only gives direction and approvals. The working loop:
+TownForge was built by **Muse** to be operated by an AI agent —
+Muse researches, builds, renders, QCs, and delivers on this instance,
+and other AI coding agents can run the same loop. The human gives
+direction and approvals. The working loop:
 
 1. **Human:** gives the episode idea / version goal ("Ep1 v7",
    "blind-test voice B") and any constraints.
@@ -584,12 +585,12 @@ Rules that keep autonomy safe: the default path never requires a
 human render hand-off, no credentials/cookies, no unlicensed assets,
 no curl|bash installers, licenses manifested per episode. The Eevee
 section above is for people rendering TownForge on their own GPU;
-Muse remains the builder/operator of the autonomous pipeline.
+Muse built TownForge and operates this instance of the pipeline; other AI coding agents can operate it too (see below).
 
 ## AI agents that can operate TownForge
 
-TownForge itself was built and is operated by **Muse**. Other coding
-agents may also be able to operate it, provided they are given the
+TownForge itself was built by **Muse**, which also operates this
+instance. Other coding agents can operate it too, provided they are given the
 right environment and permissions. Listing an agent here is **not an
 endorsement**, and TownForge has not been tested end to end with every
 tool below. Capabilities, pricing, model access, and approval behavior
@@ -649,13 +650,9 @@ speaks in her voice. The final line loops straight back to the hook:
 
 > *"Leo, if that's me outside, why is it wearing my shoe?"*
 
-**▶ Watch / download:** the finished video is **not stored in this
-repository** (no video files in git history). It is distributed as a
-GitHub Release download instead:
-[github.com/r4yan2wavy/TownForge/releases](https://github.com/r4yan2wavy/TownForge/releases)
-— attach `in-this-town-ep1-v7.mp4` to a release (e.g. `v7.0-ep1`) and
-link it here. Until a release is published, this section is the
-placeholder for that download.
+**▶ Watch / download:** [Episode 1 v7 release](https://github.com/r4yan2wavy/TownForge/releases/tag/v7-ep1) — the full
+`in-this-town-ep1-v7.mp4` video is attached there as a GitHub Release
+download (not stored in git history).
 
 ### What's in the v7 cut
 

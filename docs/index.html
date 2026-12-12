@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TownForge — The Town Builds Itself</title>
-<meta name="description" content="TownForge is an autonomous pipeline for blocky-town horror Shorts: script, local narration, headless 3D, captions, sound and QC — built and operated by Muse.">
+<meta name="description" content="TownForge is an autonomous pipeline for blocky-town horror Shorts: script, local narration, headless 3D, captions, sound and QC — built by Muse, operable by other AI agents too.">
 <style>
 :root{--bg:#070b16;--bg2:#0b1224;--card:#101a30;--card2:#0d1628;--line:#22345c;--ink:#eef3ff;--mut:#a9b8d8;--dim:#7186ad;--red:#ff3b47;--amber:#ffb52e;--cyan:#57d7ff;--green:#3ee6a8;--violet:#9a7bff;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -71,9 +71,10 @@ h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:900;letter-spacing:-.015em;m
 .card h3{margin:14px 0 8px;font-size:1.12rem}
 .card p{color:var(--mut);font-size:.97rem}
 .card:hover{border-color:#33508c}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;font-weight:800;font-size:.95rem}
-.flow span{background:var(--card);border:1px solid var(--line);padding:11px 17px;border-radius:999px}
-.flow b{color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center;margin-top:36px;font-weight:800;font-size:.95rem}
+.flow .fi{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.flow span{background:var(--card);border:1px solid var(--line);padding:11px 17px;border-radius:999px;white-space:nowrap}
+.flow b{color:var(--red);flex:none}
 table{width:100%;border-collapse:collapse;margin-top:34px;font-size:.95rem;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--card);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
@@ -104,7 +105,7 @@ footer .right{margin-left:auto}
   <a class="logo" href="#top">Town<b>Forge</b></a>
   <div class="links">
     <a href="#what">What it is</a><a href="#ep1">Episode 1</a><a href="#stolen">Cherry-picked</a>
-    <a href="#setup">Setup</a><a href="#gpu">GPU</a><a href="#agents">AI agents</a><a href="#license">License</a>
+    <a href="#setup">Setup</a><a href="#gpu">GPU</a><a href="#agents">AI Agents</a><a href="#license">License</a>
     <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
   </div>
 </div></nav>
@@ -115,7 +116,7 @@ footer .right{margin-left:auto}
     <div>
       <span class="eyebrow">● Autonomous horror-Shorts pipeline</span>
       <h1>The town builds itself.<br>Just don't answer <span class="red">the knock.</span></h1>
-      <p class="lede"><strong>TownForge</strong> is an open pipeline that turns a one-line town rule into a finished vertical horror Short — script, local AI narration, true 3D blocky characters, word-timed captions, procedural score, and automated quality checks. <strong>Built and operated end to end by Muse</strong>, an AI agent; a human gives the idea and the approvals.</p>
+      <p class="lede"><strong>TownForge</strong> is an open pipeline that turns a one-line town rule into a finished vertical horror Short — script, local AI narration, true 3D blocky characters, word-timed captions, procedural score, and automated quality checks. <strong>Built by Muse</strong>, an AI agent — and operable by other AI coding agents too; a human gives the idea and the approvals.</p>
       <div class="cta">
         <a class="btn primary" href="#ep1">Meet Episode 1</a>
         <a class="btn" href="#setup">Build your own town</a>
@@ -125,7 +126,7 @@ footer .right{margin-left:auto}
         <span class="badge"><i>✓</i> No GPU required</span>
         <span class="badge"><i>✓</i> No Roblox Studio</span>
         <span class="badge"><i>✓</i> Headless &amp; resumable</span>
-        <span class="badge"><i>✓</i> Operated by Muse</span>
+        <span class="badge"><i>✓</i> Built by Muse · agent-operable</span>
         <span class="badge"><i>✓</i> TownForge License</span>
       </div>
     </div>
@@ -148,10 +149,9 @@ footer .right{margin-left:auto}
 <section id="what"><div class="wrap">
   <div class="kicker">What is TownForge?</div>
   <h2>A whole Shorts studio that runs itself</h2>
-  <p class="sub">“In This Town” horror Shorts follow a formula: a town rule in the first three seconds, a funny mundane detail, a test, a near-catch, and a final-line twist that loops back to the hook. TownForge automates every step of making one — on an ordinary Linux CPU machine, with no graphics card, no game-engine editor, and no human clicking render. The human directs; <strong style="color:var(--ink)">Muse</strong> researches, builds, renders, inspects frames, runs QC, and delivers.</p>
+  <p class="sub">“In This Town” horror Shorts follow a formula: a town rule in the first three seconds, a funny mundane detail, a test, a near-catch, and a final-line twist that loops back to the hook. TownForge automates every step of making one — on an ordinary Linux CPU machine, with no graphics card, no game-engine editor, and no human clicking render. The human directs; an AI agent — <strong style="color:var(--ink)">Muse</strong> built TownForge and runs this instance, other coding agents can operate it too — researches, builds, renders, inspects frames, runs QC, and delivers.</p>
   <div class="flow">
-    <span>📜 Script</span><b>→</b><span>🎙 Local narration</span><b>→</b><span>🧱 3D scenes</span><b>→</b>
-    <span>💬 Captions</span><b>→</b><span>🎵 Score + foley</span><b>→</b><span>✅ QC gates</span><b>→</b><span>🎬 Short</span>
+    <span class="fi"><span>📜 Script</span><b>→</b></span><span class="fi"><span>🎙 Local narration</span><b>→</b></span><span class="fi"><span>🧱 3D scenes</span><b>→</b></span><span class="fi"><span>💬 Captions</span><b>→</b></span><span class="fi"><span>🎵 Score + foley</span><b>→</b></span><span class="fi"><span>✅ QC gates</span><b>→</b></span><span class="fi"><span>🎬 Short</span></span>
   </div>
   <div class="grid g3">
     <div class="card"><div class="ic">🤖</div><h3>Autonomous by design</h3><p>Resumable numbered-frame rendering, self-inspected frames, before/after compare sheets, and honest-limits notes. Approval gates guard anything external: new code, big model downloads, or sends.</p></div>
@@ -169,7 +169,7 @@ footer .right{margin-left:auto}
   <p class="sub"><strong style="color:var(--ink)">Town rule:</strong> if the streetlights turn red, lock your door and never answer a knock. Leo and Maya stay out too late — and the lights turn red twenty minutes early. They sprint home, kill the lights, and hold their breath while something outside knocks <em>exactly</em> like Maya. Then it speaks in her voice.</p>
   <div class="quote">“Leo, if that's me outside, why is it wearing my shoe?”<small>— the final line, looping straight back to the hook</small></div>
   <div class="grid g2">
-    <div class="card"><h3>What's in the v7 cut</h3><p>Voice B narration blind-tested straight in · outline-hull characters · fake-practical night look with red-swap light pools · CC0 city-prop dressing · CC0 foley re-cued to the new voice · caption pop + punch-ins · QC gates PASS. Finished video ships as a <a href="https://github.com/r4yan2wavy/TownForge/releases">GitHub Release download</a>, not in git history.</p></div>
+    <div class="card"><h3>What's in the v7 cut</h3><p>Voice B narration blind-tested straight in · outline-hull characters · fake-practical night look with red-swap light pools · CC0 city-prop dressing · CC0 foley re-cued to the new voice · caption pop + punch-ins · QC gates PASS. Finished video ships as a <a href="https://github.com/r4yan2wavy/TownForge/releases/tag/v7-ep1">Episode 1 v7 release download</a>, not in git history.</p></div>
     <div class="card"><h3>Reference specs</h3><p>40.000&nbsp;s · 1080×1920 · 24&nbsp;fps · H.264/AAC · −15.0&nbsp;LUFS · 176 words at 264&nbsp;wpm · 72 caption chunks, max drift 5&nbsp;ms · 965 verified frames. Honest limits: half-res softness on the CPU path, mild glow banding on flat walls.</p></div>
   </div>
 </div></section>
@@ -220,7 +220,7 @@ cd TownForge</pre></div></div>
 <section id="agents"><div class="wrap">
   <div class="kicker">Bring your own agent</div>
   <h2>AI agents that can operate TownForge</h2>
-  <p class="sub">TownForge was built and is operated by <strong style="color:var(--ink)">Muse</strong>. Other coding agents may also be able to run it if they have the right workspace, terminal access, time, and human approvals. This is a compatibility guide, not an endorsement, and TownForge has not been tested end to end with every tool listed. Check each provider's current documentation for capabilities, pricing, model access, and approval behavior.</p>
+  <p class="sub">TownForge was built by <strong style="color:var(--ink)">Muse</strong>, which operates this instance. Other coding agents can run it too if they have the right workspace, terminal access, time, and human approvals. This is a compatibility guide, not an endorsement, and TownForge has not been tested end to end with every tool listed. Check each provider's current documentation for capabilities, pricing, model access, and approval behavior.</p>
   <div class="grid g3">
     <div class="card"><h3>Workspace + terminal</h3><p>The agent must read and write the checkout and run Python, FFmpeg, Git, and headless Blender where the project files actually live. Chat-only or snippet-only tools cannot operate the full pipeline.</p></div>
     <div class="card"><h3>Long-running jobs</h3><p>Renders and model downloads can take a long time. Use resumable frame ranges, preserve logs, and make sure the agent, IDE, terminal, or background job can keep working and report progress.</p></div>
@@ -248,14 +248,14 @@ cd TownForge</pre></div></div>
     <a class="btn primary" href="https://github.com/r4yan2wavy/TownForge/blob/main/LICENSE">Read the license</a>
     <a class="btn" href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">Full attribution</a>
   </div>
-  <details><summary>Who actually makes the episodes?</summary><p>Muse, an AI agent — it researches and deep-checks external repos, builds in parallel workstreams, renders, inspects frames, runs QC, and delivers with before/after comparisons. A human sets direction and approves external code, model downloads, and anything that leaves the machine.</p></details>
+  <details><summary>Who actually makes the episodes?</summary><p>An AI agent. Muse built TownForge and makes this instance's episodes — it researches and deep-checks external repos, builds in parallel workstreams, renders, inspects frames, runs QC, and delivers with before/after comparisons. A human sets direction and approves external code, model downloads, and anything that leaves the machine.</p></details>
   <details><summary>Why does the CPU path look soft?</summary><p>Workbench ignores shaders and lights, so TownForge fakes the night look and renders half-res, upscaled. That's the price of fully autonomous CPU rendering; the Eevee GPU path is the quality jump.</p></details>
   <details><summary>Is a fresh clone turnkey?</summary><p>Honestly, not quite: upstream kits, model weights, and Roblox-term assets are deliberately not vendored. The README walks through fetching each piece under its own license.</p></details>
   <details><summary>Can I use TownForge commercially?</summary><p>Yes — the TownForge License allows commercial use of the original code. Check each third-party component's own terms for the pieces you use.</p></details>
 </div></section>
 
 <footer><div class="wrap">
-  <span><strong style="color:var(--ink)">TownForge</strong> — built &amp; operated by Muse · TownForge License v1.0</span>
+  <span><strong style="color:var(--ink)">TownForge</strong> — built by Muse · operable by other AI agents · TownForge License v1.0</span>
   <span class="right">Unofficial project · Not affiliated with Roblox Corporation · <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a></span>
 </div></footer>
 </body>
