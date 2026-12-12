@@ -57,10 +57,11 @@ included — just keep the license and attribution notice.
 6. [Making an episode](#making-an-episode)
 7. [Render on your own GPU](#render-on-your-own-gpu)
 8. [Autonomous operation with Muse](#autonomous-operation-with-muse)
-9. [Episode 1 showcase — "The Red Streetlights" (v7)](#episode-1-showcase--the-red-streetlights-v7)
-10. [Troubleshooting](#troubleshooting)
-11. [What's not included](#whats-not-included-by-design)
-12. [Licenses & credits](#licenses--credits)
+9. [AI agents that can operate TownForge](#ai-agents-that-can-operate-townforge)
+10. [Episode 1 showcase — "The Red Streetlights" (v7)](#episode-1-showcase--the-red-streetlights-v7)
+11. [Troubleshooting](#troubleshooting)
+12. [What's not included](#whats-not-included-by-design)
+13. [Licenses & credits](#licenses--credits)
 
 ---
 
@@ -584,6 +585,57 @@ human render hand-off, no credentials/cookies, no unlicensed assets,
 no curl|bash installers, licenses manifested per episode. The Eevee
 section above is for people rendering TownForge on their own GPU;
 Muse remains the builder/operator of the autonomous pipeline.
+
+## AI agents that can operate TownForge
+
+TownForge itself was built and is operated by **Muse**. Other coding
+agents may also be able to operate it, provided they are given the
+right environment and permissions. Listing an agent here is **not an
+endorsement**, and TownForge has not been tested end to end with every
+tool below. Capabilities, pricing, model access, and approval behavior
+change over time; check each provider's current documentation.
+
+### What any agent needs
+
+- **Workspace access:** read/write access to the TownForge checkout and
+  the external kits, assets, and model files fetched during setup.
+- **Terminal access:** permission to run Python, FFmpeg, Git, and
+  headless Blender commands, inspect logs, and read output files/frames.
+- **Long-running work:** renders and model downloads can take a long
+  time. The agent, terminal session, or background job must be able to
+  keep running, resume interrupted frame ranges, and report progress.
+- **Human approvals:** keep approval gates for installing or running
+  external code, downloading large models, using credentials, spending
+  money, publishing, sending files, or making other external changes.
+- **A clear task and stop scope:** give the agent the episode goal,
+  constraints, deliverable, and what not to do. Review frames, audio,
+  captions, licenses, and QC results before publishing.
+
+An agent that can only chat or edit isolated snippets is not enough for
+the full pipeline. It needs to execute and verify work in the actual
+environment where Blender and the project files live.
+
+### Agent options
+
+| Agent | How it would operate TownForge | What to set up / watch |
+|---|---|---|
+| **Muse** | Builder/operator of TownForge: research, code, parallel workstreams, headless rendering, frame inspection, QC, and delivery. | Human direction plus explicit approvals for external code, downloads, and outward actions. |
+| **Claude Code** | Terminal-based coding agent that can work in the checkout, run build/render/QC commands, and iterate from logs. | Install/sign in per Anthropic's docs; grant workspace and command permissions carefully; keep long renders resumable or backgrounded. |
+| **Muse** | Terminal-based coding agent for editing the repo, running scripts, diagnosing failures, and verifying outputs. | OpenAI account/model access as required by current docs; configure sandbox/approval settings so required local tools can run without granting unnecessary access. |
+| **Gemini CLI** | Terminal agent that can inspect the project, edit files, and run shell-based pipeline steps. | Google account or API access as required; confirm command execution and file permissions in your installation, and supervise long-running jobs. |
+| **OpenCode** | Terminal coding agent that can use a configured model provider to edit code and run pipeline commands. | Configure a supported provider/model and credentials through its own secure setup; verify shell access, context limits, and background-job behavior. |
+| **Aider** | Git-oriented pair-programming agent, useful for code changes, scripts, and iterative fixes with human review. | Configure a model/API or local model; TownForge renders still need shell execution and supervision, and large binary/output files should stay out of Git. |
+| **Cursor / Windsurf agents** | IDE agents that can edit the workspace and, depending on configuration, run terminal commands and inspect results. | Open the TownForge folder in the IDE, enable the needed terminal/file permissions, and keep the IDE/session available for long tasks or move renders to a background process. |
+| **Devin-like cloud agents** | Hosted software agents that may clone the repo, provision a workspace, write code, and run tests or builds. | They need a provisioned Linux environment with Blender, FFmpeg, Python, storage, and any external assets/models; local files and GPU access are not automatic. Review credentials, cost, data handling, and approval controls. |
+
+### Practical recommendation
+
+Start with one agent in a disposable or backed-up checkout. Ask it to
+read this README, verify prerequisites, run the smoke tests, and produce
+a short plan before rendering. Approve external downloads and code
+execution explicitly. For a full episode, prefer an agent setup that
+can run commands for an extended period, preserve logs, inspect frames,
+and stop cleanly at the agreed scope.
 
 ## Episode 1 showcase — "The Red Streetlights" (v7)
 

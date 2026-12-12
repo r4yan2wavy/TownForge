@@ -104,7 +104,7 @@ footer .right{margin-left:auto}
   <a class="logo" href="#top">Town<b>Forge</b></a>
   <div class="links">
     <a href="#what">What it is</a><a href="#ep1">Episode 1</a><a href="#stolen">Cherry-picked</a>
-    <a href="#setup">Setup</a><a href="#gpu">GPU</a><a href="#license">License</a>
+    <a href="#setup">Setup</a><a href="#gpu">GPU</a><a href="#agents">AI agents</a><a href="#license">License</a>
     <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
   </div>
 </div></nav>
@@ -215,6 +215,29 @@ cd TownForge</pre></div></div>
     <div class="card"><h3>GPU · Eevee</h3><p>Real lamps, bloom, fog and shadows at native 1080×1920. Best with a discrete graphics card; integrated GPUs should stay on Workbench.</p></div>
     <div class="card"><h3>Same episode either way</h3><p>Script, narration, captions, score and QC are identical — only the frame renderer changes.</p></div>
   </div>
+</div></section>
+
+<section id="agents"><div class="wrap">
+  <div class="kicker">Bring your own agent</div>
+  <h2>AI agents that can operate TownForge</h2>
+  <p class="sub">TownForge was built and is operated by <strong style="color:var(--ink)">Muse</strong>. Other coding agents may also be able to run it if they have the right workspace, terminal access, time, and human approvals. This is a compatibility guide, not an endorsement, and TownForge has not been tested end to end with every tool listed. Check each provider's current documentation for capabilities, pricing, model access, and approval behavior.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Workspace + terminal</h3><p>The agent must read and write the checkout and run Python, FFmpeg, Git, and headless Blender where the project files actually live. Chat-only or snippet-only tools cannot operate the full pipeline.</p></div>
+    <div class="card"><h3>Long-running jobs</h3><p>Renders and model downloads can take a long time. Use resumable frame ranges, preserve logs, and make sure the agent, IDE, terminal, or background job can keep working and report progress.</p></div>
+    <div class="card"><h3>Human approval gates</h3><p>Approve external code, large downloads, credentials, spending, publishing, sending files, and other outward actions explicitly. Review frames, audio, captions, licenses, and QC before publishing.</p></div>
+  </div>
+  <table>
+    <tr><th>Agent</th><th>How it fits</th><th>Needs / watch-outs</th></tr>
+    <tr><td><strong>Muse</strong></td><td>Builder/operator: research, code, parallel workstreams, rendering, frame inspection, QC, and delivery.</td><td>Human direction and explicit approvals for external steps.</td></tr>
+    <tr><td>Claude Code</td><td>Terminal agent for repo work, build/render/QC commands, and log-driven fixes.</td><td>Provider sign-in, careful workspace/command permissions, resumable or background renders.</td></tr>
+    <tr><td>Muse</td><td>Terminal agent for editing, scripts, diagnosis, and output verification.</td><td>Current account/model requirements; configure sandbox and approvals for the local tools it truly needs.</td></tr>
+    <tr><td>Gemini CLI</td><td>Terminal agent for project inspection, edits, and shell pipeline steps.</td><td>Google account or API access as required; verify command/file permissions and supervise long jobs.</td></tr>
+    <tr><td>OpenCode</td><td>Terminal agent using a configured model provider for code and pipeline commands.</td><td>Secure provider/model setup; verify shell access, context limits, and background behavior.</td></tr>
+    <tr><td>Aider</td><td>Git-oriented pair programming for scripts and iterative code fixes.</td><td>Model/API or local-model setup; renders still need shell execution and supervision, and outputs should stay out of Git.</td></tr>
+    <tr><td>Cursor / Windsurf agents</td><td>IDE agents for workspace edits and, when configured, terminal commands and result inspection.</td><td>Open the TownForge folder, grant needed permissions, and keep the session available or background long renders.</td></tr>
+    <tr><td>Devin-like cloud agents</td><td>Hosted agents that may provision a workspace, write code, and run builds/tests.</td><td>Needs Linux with Blender, FFmpeg, Python, storage, assets, and models provisioned; local files and GPU access are not automatic. Review cost, credentials, data handling, and approvals.</td></tr>
+  </table>
+  <p class="sub" style="margin-top:22px">Start in a backed-up checkout: have the agent read the README, verify prerequisites, run smoke tests, and present a plan before rendering. Prefer a setup that can run for an extended period, inspect frames, preserve logs, and stop cleanly at the agreed scope.</p>
 </div></section>
 
 <section class="alt" id="license"><div class="wrap">
