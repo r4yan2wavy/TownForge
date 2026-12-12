@@ -638,6 +638,10 @@ execution explicitly. For a full episode, prefer an agent setup that
 can run commands for an extended period, preserve logs, inspect frames,
 and stop cleanly at the agreed scope.
 
+## Showcase
+
+Watch how easy TownForge is: [TownForge showcase video](https://github.com/r4yan2wavy/TownForge/releases/download/v7-ep1/townforge-showcase.mp4) — one rule in, finished horror Short out.
+
 ## Episode 1 showcase — "The Red Streetlights" (v7)
 
 > **Town rule:** if the streetlights turn red, lock your door and never
