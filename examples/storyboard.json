@@ -1,0 +1,356 @@
+{
+ "cast": {
+  "finn": {
+   "hair": [
+    200,
+    200,
+    200
+   ],
+   "hair_style": "bald",
+   "name": "Mr. Finn",
+   "pants": [
+    50,
+    50,
+    60
+   ],
+   "shirt": [
+    70,
+    70,
+    80
+   ],
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "voice": "ryan"
+  },
+  "leo": {
+   "hair": [
+    60,
+    40,
+    20
+   ],
+   "hair_style": "cap",
+   "name": "Leo",
+   "pants": [
+    90,
+    200,
+    90
+   ],
+   "shirt": [
+    0,
+    162,
+    255
+   ],
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "voice": "joe"
+  },
+  "maya": {
+   "hair": [
+    30,
+    20,
+    40
+   ],
+   "hair_style": "long",
+   "name": "Maya",
+   "pants": [
+    70,
+    70,
+    200
+   ],
+   "shirt": [
+    255,
+    90,
+    160
+   ],
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "voice": "amy"
+  },
+  "shadow": {
+   "hair": [
+    10,
+    10,
+    14
+   ],
+   "hair_style": "hood",
+   "name": "???",
+   "pants": [
+    10,
+    10,
+    16
+   ],
+   "shirt": [
+    15,
+    15,
+    22
+   ],
+   "skin": [
+    25,
+    25,
+    35
+   ],
+   "voice": "ryan"
+  }
+ },
+ "episode": "Ep. 1 \u2014 The Red Streetlights",
+ "fps": 24,
+ "height": 1920,
+ "scenes": [
+  {
+   "cast": [
+    {
+     "action": "walk",
+     "id": "leo",
+     "scale": 1.0,
+     "walk_to": 0.46,
+     "x": 0.38
+    },
+    {
+     "action": "walk",
+     "id": "maya",
+     "scale": 1.0,
+     "walk_to": 0.54,
+     "x": 0.62
+    }
+   ],
+   "lights": "off",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "In this town, if the streetlights turn red, go inside and lock your door."
+    },
+    {
+     "speaker": "maya",
+     "text": "Leo, why does everyone here run home before dark?"
+    },
+    {
+     "speaker": "leo",
+     "text": "Because of the red lights. Nobody stays outside when they turn on."
+    }
+   ],
+   "location": "street",
+   "sky": "day"
+  },
+  {
+   "cast": [
+    {
+     "action": "point",
+     "id": "finn",
+     "scale": 1.05,
+     "x": 0.3
+    },
+    {
+     "action": "idle",
+     "id": "leo",
+     "scale": 1.0,
+     "x": 0.58
+    },
+    {
+     "action": "idle",
+     "id": "maya",
+     "scale": 1.0,
+     "x": 0.78
+    }
+   ],
+   "lights": "off",
+   "lines": [
+    {
+     "speaker": "finn",
+     "text": "You two. The lights turn red at nine. Be inside before then."
+    },
+    {
+     "speaker": "maya",
+     "text": "What happens if we're not?"
+    },
+    {
+     "speaker": "finn",
+     "text": "Then the town counts you... as missing."
+    }
+   ],
+   "location": "store",
+   "sky": "afternoon"
+  },
+  {
+   "cast": [
+    {
+     "action": "wave",
+     "id": "leo",
+     "scale": 1.0,
+     "x": 0.4
+    },
+    {
+     "action": "jump",
+     "id": "maya",
+     "scale": 1.0,
+     "x": 0.62
+    }
+   ],
+   "lights": "white",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "That evening, Leo and Maya stayed at the park a little too long."
+    },
+    {
+     "speaker": "maya",
+     "text": "It's only eight fifty. We still have ten minutes!"
+    },
+    {
+     "speaker": "leo",
+     "text": "Maya... why did the sky just go quiet?"
+    }
+   ],
+   "location": "park",
+   "sky": "sunset"
+  },
+  {
+   "cast": [
+    {
+     "action": "run",
+     "id": "leo",
+     "scale": 1.0,
+     "walk_to": 0.5,
+     "x": 0.34
+    },
+    {
+     "action": "run",
+     "id": "maya",
+     "scale": 1.0,
+     "walk_to": 0.72,
+     "x": 0.58
+    },
+    {
+     "action": "idle",
+     "face": "none",
+     "id": "shadow",
+     "scale": 1.25,
+     "x": 0.83
+    }
+   ],
+   "lights": "red",
+   "lines": [
+    {
+     "speaker": "maya",
+     "text": "The lights! They're red! It's not even nine!"
+    },
+    {
+     "speaker": "leo",
+     "text": "Run! Don't look back, just run!"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Behind them, someone was standing under the last red light."
+    }
+   ],
+   "location": "street",
+   "sky": "night"
+  },
+  {
+   "cast": [
+    {
+     "action": "scared",
+     "id": "leo",
+     "scale": 1.0,
+     "x": 0.38
+    },
+    {
+     "action": "scared",
+     "id": "maya",
+     "scale": 1.0,
+     "x": 0.62
+    }
+   ],
+   "lights": "red",
+   "lines": [
+    {
+     "speaker": "leo",
+     "text": "Door's locked. We're safe. We're safe, right?"
+    },
+    {
+     "speaker": "maya",
+     "text": "Leo... someone is knocking."
+    },
+    {
+     "speaker": "maya",
+     "text": "And it sounds exactly like me."
+    }
+   ],
+   "location": "interior",
+   "sky": "night"
+  },
+  {
+   "cast": [
+    {
+     "action": "idle",
+     "id": "leo",
+     "scale": 1.0,
+     "x": 0.34
+    },
+    {
+     "action": "idle",
+     "id": "maya",
+     "scale": 1.0,
+     "x": 0.54
+    },
+    {
+     "action": "point",
+     "id": "finn",
+     "scale": 1.05,
+     "x": 0.8
+    }
+   ],
+   "lights": "white",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the lights turned white again. And the knocking stopped."
+    },
+    {
+     "speaker": "finn",
+     "text": "You dropped your phone, kid. And remember rule two."
+    },
+    {
+     "speaker": "finn",
+     "text": "Never answer a knock that sounds like you."
+    }
+   ],
+   "location": "interior",
+   "sky": "night"
+  },
+  {
+   "cast": [
+    {
+     "action": "idle",
+     "face": "none",
+     "id": "shadow",
+     "scale": 1.5,
+     "x": 0.5
+    }
+   ],
+   "lights": "red",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "In this town, the lights turn red every night at nine."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Tonight... they turned red at eight fifty."
+    }
+   ],
+   "location": "street",
+   "sky": "night"
+  }
+ ],
+ "title": "IN THIS TOWN",
+ "width": 1080
+}

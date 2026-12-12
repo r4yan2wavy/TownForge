@@ -1,0 +1,813 @@
+{
+ "source": "kayquer/kit-cidade-lowpoly",
+ "license": "CC0 1.0",
+ "commit": "4545073",
+ "scale_basis": "char ~3.1 world units; current houses 9 wide, lamps 7.6 tall, bench 5.5 wide. 1-lot kit building footprint 1.9 -> x4.7 = 8.9 wide. Furniture/vehicles/trees are toy-scaled smaller in kit, so per-category scales target real prop heights vs char (see INTEGRATION.md).",
+ "props": [
+  {
+   "src": "residencial/casa_simples.glb",
+   "english": "small house",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg",
+   "tris": 584,
+   "verts": 1284,
+   "dims_scaled": [
+    8.93,
+    5.4,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 67904,
+   "out": "casa_simples_vc.glb",
+   "sha256_original": "22c3481f29f56725ac54aca37133396603e18b2981108dc2c331ade3b177a109",
+   "sha256_converted": "41d5ba235c1b625d5a317baa595ab1f9765ec651e8c13094bc40b4b9ed377362"
+  },
+  {
+   "src": "residencial/casa_simples_b.glb",
+   "english": "small house light-blue variant",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg",
+   "tris": 584,
+   "verts": 1284,
+   "dims_scaled": [
+    8.93,
+    5.4,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 67904,
+   "out": "casa_simples_b_vc.glb",
+   "sha256_original": "a62732edc57d88419cb052f74a2c27638b7525af677970ffe9433c9ae4784070",
+   "sha256_converted": "974f7c5a0302b5b4fd5fe0d390471acd5910a71494697eee1c0e40ea36bcc612"
+  },
+  {
+   "src": "residencial/casa_simples_c.glb",
+   "english": "small house peach variant",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg",
+   "tris": 584,
+   "verts": 1284,
+   "dims_scaled": [
+    8.93,
+    5.4,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 67904,
+   "out": "casa_simples_c_vc.glb",
+   "sha256_original": "b19f73ff272dd8d56ef1e926c6edfb2e463857d7a1368f648098992a1338a4c4",
+   "sha256_converted": "db016462dfb8e5f8b0c6576eae684c915261d946807ff119ab0e07dce27ac31c"
+  },
+  {
+   "src": "residencial/casa_media.glb",
+   "english": "mid house",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg",
+   "tris": 1088,
+   "verts": 2376,
+   "dims_scaled": [
+    8.93,
+    4.89,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 119288,
+   "out": "casa_media_vc.glb",
+   "sha256_original": "9a7f916af5f0101fb08a8a78667b5083d97ea0e7a9ec03109fd3742fe82982e2",
+   "sha256_converted": "f3457f96ac5ed790eebd22ecc35dbdb395cf4489f796ba114e1cc1c5810b14f5"
+  },
+  {
+   "src": "residencial/casa_sobrado.glb",
+   "english": "two-story house",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg (taller)",
+   "tris": 1332,
+   "verts": 2790,
+   "dims_scaled": [
+    8.93,
+    6.58,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 134796,
+   "out": "casa_sobrado_vc.glb",
+   "sha256_original": "7f80c02c43ca5be2022f1cffb6625b70183a196cf64736002ed58b32c1b1bf4c",
+   "sha256_converted": "52efce3182428d209046aa2094618d403ec733c7a2e6c2d40a348009689537a3"
+  },
+  {
+   "src": "residencial/casas_geminadas.glb",
+   "english": "semi-detached houses",
+   "scale": 4.7,
+   "category": "building",
+   "use": "1,7,8 street bg",
+   "tris": 588,
+   "verts": 1314,
+   "dims_scaled": [
+    8.93,
+    4.65,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 68580,
+   "out": "casas_geminadas_vc.glb",
+   "sha256_original": "2d1dd35b07c318a3965e94d459567a3e312d6cf9150fc54019cab713deebe723",
+   "sha256_converted": "554564abfb9bc1442da465066a21c372b739273ac52d4cd6755a285fdd878836"
+  },
+  {
+   "src": "residencial/casa_terraco.glb",
+   "english": "terraced house",
+   "scale": 4.7,
+   "category": "building",
+   "use": "7,8 far street bg (tallest)",
+   "tris": 1376,
+   "verts": 2916,
+   "dims_scaled": [
+    8.93,
+    9.87,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 144556,
+   "out": "casa_terraco_vc.glb",
+   "sha256_original": "220c993c72e205ffb8c15a5b9fdcb8049a4d3b5eacd1b1b95e38080c3cb5bc9b",
+   "sha256_converted": "8a63d77bb57b9795caf443aecf09e0ef1978aa84e8f3ff2d814c45b49a231d86"
+  },
+  {
+   "src": "comercial/loja_simples.glb",
+   "english": "simple shop",
+   "scale": 4.7,
+   "category": "building",
+   "use": "2,3 storefront neighbours",
+   "tris": 1100,
+   "verts": 2280,
+   "dims_scaled": [
+    8.93,
+    4.7,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 116604,
+   "out": "loja_simples_vc.glb",
+   "sha256_original": "10de58dec4bafa4ee25b2bf34acc78599cf0a2f9635106351513cdefea997514",
+   "sha256_converted": "27fb5a4aeb71969f10f379b81c0d788490687489f7a09ba78c054e1225318373"
+  },
+  {
+   "src": "comercial/loja_esquina.glb",
+   "english": "corner shop",
+   "scale": 4.7,
+   "category": "building",
+   "use": "2,3 storefront neighbours",
+   "tris": 652,
+   "verts": 1404,
+   "dims_scaled": [
+    9.0,
+    5.83,
+    8.93
+   ],
+   "min_scaled": [
+    -4.54,
+    0.0,
+    -4.47
+   ],
+   "bytes": 72628,
+   "out": "loja_esquina_vc.glb",
+   "sha256_original": "8832e636e7bbd26ce42be0dc74a0dca4ceedfdf4a6a43ba15e1248e58f673192",
+   "sha256_converted": "28ba806818f55400c5a990e69356300901c6add1a42095493e82c3c75a828422"
+  },
+  {
+   "src": "comercial/mercado.glb",
+   "english": "grocery store",
+   "scale": 4.7,
+   "category": "building",
+   "use": "2,3 storefront neighbours",
+   "tris": 512,
+   "verts": 1068,
+   "dims_scaled": [
+    8.93,
+    4.37,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 56924,
+   "out": "mercado_vc.glb",
+   "sha256_original": "3fa57aefb14112fa2dc9b11d03f10bd03b9d0848bc59929525f8994002ec609a",
+   "sha256_converted": "ff1fc079790577600a46bccd7bb59ac0837f1801755392291bd87afea704bc42"
+  },
+  {
+   "src": "comercial/restaurante.glb",
+   "english": "restaurant",
+   "scale": 4.7,
+   "category": "building",
+   "use": "2,3 storefront neighbours",
+   "tris": 738,
+   "verts": 1530,
+   "dims_scaled": [
+    8.93,
+    6.2,
+    8.95
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 79800,
+   "out": "restaurante_vc.glb",
+   "sha256_original": "f135cf8c06d2370069ffb92724865314947709db29daa3e706f635ba1dd941fe",
+   "sha256_converted": "b8037f5fe9d9b65d2325ee8c1bdd0fc3361b5fafbd31190d572e6aa69a33d797"
+  },
+  {
+   "src": "comercial/predio_misto.glb",
+   "english": "mixed-use building",
+   "scale": 4.7,
+   "category": "building",
+   "use": "2,3 far bg",
+   "tris": 1368,
+   "verts": 2760,
+   "dims_scaled": [
+    8.93,
+    10.34,
+    8.93
+   ],
+   "min_scaled": [
+    -4.47,
+    0.0,
+    -4.47
+   ],
+   "bytes": 136208,
+   "out": "predio_misto_vc.glb",
+   "sha256_original": "5a1747d45390237ea8cb442296d3bdf1afc78b5fe998863d7eff0973038a3ab5",
+   "sha256_converted": "26360e4ed547a1181bff9c0ae9c94a6d7f94c644318f64c96db874813f5a64e5"
+  },
+  {
+   "src": "publicos/biblioteca.glb",
+   "english": "library",
+   "scale": 4.7,
+   "category": "building",
+   "use": "4,5,6 park far bg",
+   "tris": 812,
+   "verts": 1668,
+   "dims_scaled": [
+    9.45,
+    7.94,
+    9.4
+   ],
+   "min_scaled": [
+    -4.75,
+    0.0,
+    -4.7
+   ],
+   "bytes": 84560,
+   "out": "biblioteca_vc.glb",
+   "sha256_original": "a815c4518b4e7efade110492a15f98f89894b05fdc03187769d68dc9787568ec",
+   "sha256_converted": "514e511749e036bf85ff5bb373f64810eb9debf7605ddbd89371592d5c3c6054"
+  },
+  {
+   "src": "publicos/escola.glb",
+   "english": "school (2x2 lots)",
+   "scale": 3.5,
+   "category": "building",
+   "use": "4,5,6 park far bg only",
+   "tris": 1328,
+   "verts": 2664,
+   "dims_scaled": [
+    14.0,
+    5.78,
+    14.0
+   ],
+   "min_scaled": [
+    -7.0,
+    0.0,
+    -7.0
+   ],
+   "bytes": 130152,
+   "out": "escola_vc.glb",
+   "sha256_original": "759d51eb59d6b1740d2ea49e55730361ca07775fb370bddc2769f19def24c74c",
+   "sha256_converted": "c860e23f794e8d01f04e0b3bd4b1db12b8f16e38e07a87724fb3150ddbd287a5"
+  },
+  {
+   "src": "anexos/garagem_economica.glb",
+   "english": "garage",
+   "scale": 7.0,
+   "category": "building",
+   "use": "1,8 driveway bg",
+   "tris": 420,
+   "verts": 798,
+   "dims_scaled": [
+    5.76,
+    4.45,
+    8.89
+   ],
+   "min_scaled": [
+    -2.89,
+    0.0,
+    -4.34
+   ],
+   "bytes": 41920,
+   "out": "garagem_economica_vc.glb",
+   "sha256_original": "a5d56f4dd513258bd3ee454f68d984b76b5dc4efe16879e9f55d35fed61b41cc",
+   "sha256_converted": "890149e0321b564da777094872c41283060decef16c1731d59d858c01d2ec2c4"
+  },
+  {
+   "src": "anexos/telheiro_madeira.glb",
+   "english": "wooden shed/carport",
+   "scale": 6.0,
+   "category": "building",
+   "use": "4,5 park edge / 8 yard",
+   "tris": 672,
+   "verts": 1356,
+   "dims_scaled": [
+    8.68,
+    4.89,
+    6.0
+   ],
+   "min_scaled": [
+    -4.48,
+    0.0,
+    -3.0
+   ],
+   "bytes": 63776,
+   "out": "telheiro_madeira_vc.glb",
+   "sha256_original": "4e10c05bd1833eee7895625310666110e7455c98dc203942f1585b4e1d3f1eb3",
+   "sha256_converted": "c2afd4da3d9ac5b39408f55b5ead118ee1ace897047192452209b61705a7cafc"
+  },
+  {
+   "src": "mobiliario/banco_praca.glb",
+   "english": "park bench",
+   "scale": 5.0,
+   "category": "furniture",
+   "use": "4,5,6 park (extra benches)",
+   "tris": 420,
+   "verts": 912,
+   "dims_scaled": [
+    3.6,
+    1.85,
+    1.11
+   ],
+   "min_scaled": [
+    -1.8,
+    0.0,
+    -0.53
+   ],
+   "bytes": 41472,
+   "out": "banco_praca_vc.glb",
+   "sha256_original": "72e923e6de5a3558a32e3203d2885213ba39f1c5dbbcc049f7b64fcb38b0b32e",
+   "sha256_converted": "79ed7971078d492ac409d25ef2a86f3b4d4ff305e08318e6056bae28746f654e"
+  },
+  {
+   "src": "mobiliario/bebedouro.glb",
+   "english": "drinking fountain",
+   "scale": 4.0,
+   "category": "furniture",
+   "use": "4,5 park",
+   "tris": 472,
+   "verts": 920,
+   "dims_scaled": [
+    1.55,
+    1.77,
+    1.39
+   ],
+   "min_scaled": [
+    -0.92,
+    0.0,
+    -0.76
+   ],
+   "bytes": 45072,
+   "out": "bebedouro_vc.glb",
+   "sha256_original": "27d9107f37b922f49b51534f9c51931daf923ff403d0fc88544d57e5d49b729c",
+   "sha256_converted": "d22d2adf4ec1e58a338f00de561c9d55d6a7f991812b1ca6345ea68c06ef1ba3"
+  },
+  {
+   "src": "mobiliario/bicicletario.glb",
+   "english": "bike rack",
+   "scale": 5.0,
+   "category": "furniture",
+   "use": "2,3 store / 4,5 park",
+   "tris": 476,
+   "verts": 870,
+   "dims_scaled": [
+    4.5,
+    1.84,
+    3.1
+   ],
+   "min_scaled": [
+    -2.25,
+    0.0,
+    -1.55
+   ],
+   "bytes": 43144,
+   "out": "bicicletario_vc.glb",
+   "sha256_original": "636c60c39577660bc58a455201a265aec8be99d728df078842c31a578960063d",
+   "sha256_converted": "075417f6cccaff890bce99448732a7933fb20dc6e8f99d2ed719802f47246b2a"
+  },
+  {
+   "src": "mobiliario/cerca_madeira.glb",
+   "english": "wooden fence segment",
+   "scale": 4.7,
+   "category": "furniture",
+   "use": "1,7,8 yards / 4,5 park edge",
+   "tris": 348,
+   "verts": 762,
+   "dims_scaled": [
+    9.4,
+    1.6,
+    0.34
+   ],
+   "min_scaled": [
+    -4.7,
+    0.0,
+    -0.22
+   ],
+   "bytes": 35008,
+   "out": "cerca_madeira_vc.glb",
+   "sha256_original": "46adfd08f9b96cd966c817eb0b5c3adda31d72030d6479f4d0e53d7f6de47e99",
+   "sha256_converted": "a0818d371ead68efdad4e71d5438b3e804c4ad992aa9fd34b2385e3b8aaef030"
+  },
+  {
+   "src": "mobiliario/hidrante.glb",
+   "english": "fire hydrant",
+   "scale": 5.0,
+   "category": "furniture",
+   "use": "1,7,8 sidewalk",
+   "tris": 422,
+   "verts": 768,
+   "dims_scaled": [
+    1.15,
+    1.62,
+    1.07
+   ],
+   "min_scaled": [
+    -0.57,
+    0.0,
+    -0.57
+   ],
+   "bytes": 36604,
+   "out": "hidrante_vc.glb",
+   "sha256_original": "e5769e9412b26c92bde67b41ee6cd5ee3191207d51e263fde2a7acd317c5cc68",
+   "sha256_converted": "49a083c72130a09485dad3a033567373b3e4a264255d3be9315cb5e3c0e0dba9"
+  },
+  {
+   "src": "mobiliario/lixeira.glb",
+   "english": "trash can",
+   "scale": 3.4,
+   "category": "furniture",
+   "use": "1-8 sidewalk/park",
+   "tris": 284,
+   "verts": 516,
+   "dims_scaled": [
+    0.75,
+    1.7,
+    0.9
+   ],
+   "min_scaled": [
+    -0.37,
+    0.0,
+    -0.49
+   ],
+   "bytes": 26800,
+   "out": "lixeira_vc.glb",
+   "sha256_original": "8c56063df2f365ecdd4136cc6ae9ee76c392ac894c18eb2dcaed74f9fc973a1c",
+   "sha256_converted": "d29c3364dccd950c73820969ad5f58645b0a8f3c028a0219a6613b7ba24147e8"
+  },
+  {
+   "src": "mobiliario/ponto_onibus.glb",
+   "english": "bus stop shelter",
+   "scale": 6.0,
+   "category": "furniture",
+   "use": "1,7,8 street / 2,3 store",
+   "tris": 480,
+   "verts": 1116,
+   "dims_scaled": [
+    6.76,
+    5.07,
+    3.06
+   ],
+   "min_scaled": [
+    -3.76,
+    0.0,
+    -1.56
+   ],
+   "bytes": 60204,
+   "out": "ponto_onibus_vc.glb",
+   "sha256_original": "9f1ab9889d67fccad2b7dc81938ca7f60b32d1de7ed472bf2ab68c09ae7a7e89",
+   "sha256_converted": "019bcc5e64fb55711168290e002e62d6f4afd1c554f40533aebe8cfd0c9cf4de"
+  },
+  {
+   "src": "mobiliario/poste_luz.glb",
+   "english": "street light pole",
+   "scale": 4.4,
+   "category": "furniture",
+   "use": "1,6,7,8 (dressing only; keep hero lamps procedural for red swap)",
+   "tris": 236,
+   "verts": 468,
+   "dims_scaled": [
+    2.79,
+    7.55,
+    0.82
+   ],
+   "min_scaled": [
+    -0.41,
+    0.0,
+    -0.41
+   ],
+   "bytes": 24612,
+   "out": "poste_luz_vc.glb",
+   "sha256_original": "6187c15c04bc8d4883bd1a27a1d9789d98aa7c2599531dca77b9b58e7bf3d61f",
+   "sha256_converted": "64b716db011632a89c1a2c68d91eef3271070f5a0907e9afc1fe84ee0a2003c0"
+  },
+  {
+   "src": "mobiliario/quiosque.glb",
+   "english": "kiosk",
+   "scale": 6.0,
+   "category": "furniture",
+   "use": "4,5 park / 2,3 store",
+   "tris": 462,
+   "verts": 944,
+   "dims_scaled": [
+    5.52,
+    6.18,
+    6.36
+   ],
+   "min_scaled": [
+    -2.76,
+    0.0,
+    -3.6
+   ],
+   "bytes": 50140,
+   "out": "quiosque_vc.glb",
+   "sha256_original": "5cf5e5a00ac7d928661f314590b45f3f4de3831b4f78048d50f54fdd20e86a5e",
+   "sha256_converted": "623e5e88b3bbd1861e481ab16e4d0837349c1cf9398360ecf685bfffc6826d4d"
+  },
+  {
+   "src": "mobiliario/semaforo.glb",
+   "english": "traffic light",
+   "scale": 5.0,
+   "category": "furniture",
+   "use": "1,7,8 intersection bg",
+   "tris": 480,
+   "verts": 912,
+   "dims_scaled": [
+    4.95,
+    6.9,
+    1.1
+   ],
+   "min_scaled": [
+    -0.45,
+    0.0,
+    -0.7
+   ],
+   "bytes": 45880,
+   "out": "semaforo_vc.glb",
+   "sha256_original": "1a4daab17ac22e9129d712d90531f2e1754c2c324dc91eabaecdf49002d27db0",
+   "sha256_converted": "453e40bb8ab9750c4141490e8fad5cf578b22e0baf9d80235c2eff069f2eb98e"
+  },
+  {
+   "src": "mobiliario/vaso_planta.glb",
+   "english": "planter pot",
+   "scale": 4.0,
+   "category": "furniture",
+   "use": "2,3 storefront / 4,5 park",
+   "tris": 328,
+   "verts": 828,
+   "dims_scaled": [
+    1.84,
+    1.65,
+    1.84
+   ],
+   "min_scaled": [
+    -0.92,
+    0.0,
+    -0.92
+   ],
+   "bytes": 41700,
+   "out": "vaso_planta_vc.glb",
+   "sha256_original": "6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56",
+   "sha256_converted": "450f1d10689d608f7d2e33a6d447f69b91fa5d72845398b665e50b7c8ba5282f"
+  },
+  {
+   "src": "vegetacao/arbustos.glb",
+   "english": "bushes",
+   "scale": 5.0,
+   "category": "vegetation",
+   "use": "1-8 yards/park",
+   "tris": 200,
+   "verts": 600,
+   "dims_scaled": [
+    3.22,
+    1.44,
+    2.89
+   ],
+   "min_scaled": [
+    -1.64,
+    -0.12,
+    -1.43
+   ],
+   "bytes": 30016,
+   "out": "arbustos_vc.glb",
+   "sha256_original": "f1153f33a888d8a47d3c2fbc722f49d97b8503c2d59cf057cb01779cde7999b7",
+   "sha256_converted": "93ed1b9b60d9f5a1b67b22a8abdb1354c589b35ea519e6654a95ce689f3a98f9"
+  },
+  {
+   "src": "vegetacao/ipe_amarelo.glb",
+   "english": "yellow ip\u00ea tree",
+   "scale": 5.5,
+   "category": "vegetation",
+   "use": "4,5,6 park / 1,8 street",
+   "tris": 388,
+   "verts": 912,
+   "dims_scaled": [
+    6.05,
+    9.51,
+    4.18
+   ],
+   "min_scaled": [
+    -3.05,
+    -0.03,
+    -2.09
+   ],
+   "bytes": 44288,
+   "out": "ipe_amarelo_vc.glb",
+   "sha256_original": "523116f74ffbcae9a40690fad988f5d72ba683284f19a89a8c379d290eadc337",
+   "sha256_converted": "d23593e66eb23dbac691a8e03417ea6b905b9869755a5898f43e265846b0e778"
+  },
+  {
+   "src": "vegetacao/araucaria.glb",
+   "english": "araucaria pine",
+   "scale": 5.5,
+   "category": "vegetation",
+   "use": "4,5,6 park far / 1,8 far",
+   "tris": 548,
+   "verts": 1014,
+   "dims_scaled": [
+    7.54,
+    9.9,
+    7.48
+   ],
+   "min_scaled": [
+    -3.77,
+    0.0,
+    -3.69
+   ],
+   "bytes": 49280,
+   "out": "araucaria_vc.glb",
+   "sha256_original": "255bd77db457274f362b6a0c9210193747386826797a7f0bbbd3d6ad08d1b57e",
+   "sha256_converted": "a82807e6cd904358e552fc5a2eeddd27404eaf6c349b2b6b353354da79ba3fa4"
+  },
+  {
+   "src": "vegetacao/pedras.glb",
+   "english": "rocks",
+   "scale": 5.0,
+   "category": "vegetation",
+   "use": "4,5 park",
+   "tris": 108,
+   "verts": 308,
+   "dims_scaled": [
+    3.48,
+    1.5,
+    2.4
+   ],
+   "min_scaled": [
+    -2.05,
+    -0.35,
+    -1.3
+   ],
+   "bytes": 17140,
+   "out": "pedras_vc.glb",
+   "sha256_original": "61bba4b52c03b3b145786ca50ce6b9d80e0d3aa773d7c660fb71f8dbb6a7c907",
+   "sha256_converted": "0f4b4854eaa34e8aa7832a6a318d5e9c8b11944989aad671dbb05cf7230855cd"
+  },
+  {
+   "src": "veiculos/carro.glb",
+   "english": "car",
+   "scale": 7.0,
+   "category": "vehicle",
+   "use": "1,7,8 parked bg (toy proportions, keep off hero plane)",
+   "tris": 464,
+   "verts": 888,
+   "dims_scaled": [
+    3.36,
+    2.63,
+    6.47
+   ],
+   "min_scaled": [
+    -1.68,
+    0.03,
+    -3.23
+   ],
+   "bytes": 43852,
+   "out": "carro_vc.glb",
+   "sha256_original": "afa83ecff4816aa555eee328df47047e71816111bcb090a88502152341a481ca",
+   "sha256_converted": "fbcac2b9311fda7bbed3644bfa1e4c2834ea6a337976f143894f36d6839ab26b"
+  },
+  {
+   "src": "veiculos/carro_eletrico.glb",
+   "english": "electric car",
+   "scale": 7.0,
+   "category": "vehicle",
+   "use": "1,7,8 parked bg",
+   "tris": 488,
+   "verts": 936,
+   "dims_scaled": [
+    3.36,
+    2.63,
+    6.82
+   ],
+   "min_scaled": [
+    -1.68,
+    0.03,
+    -3.41
+   ],
+   "bytes": 48660,
+   "out": "carro_eletrico_vc.glb",
+   "sha256_original": "575034a0b4cc5e44c63b7877ad45b0bc1c7647f41b3e79fdd599b5adc5391fdd",
+   "sha256_converted": "f541cd51ab4cb5e9e9b001d83a5bb63f9f4e54d478456c19181230d418be9edd"
+  },
+  {
+   "src": "veiculos/taxi.glb",
+   "english": "taxi",
+   "scale": 7.0,
+   "category": "vehicle",
+   "use": "2,3 store bg / 8 parked",
+   "tris": 520,
+   "verts": 1008,
+   "dims_scaled": [
+    3.36,
+    2.98,
+    6.82
+   ],
+   "min_scaled": [
+    -1.68,
+    0.03,
+    -3.41
+   ],
+   "bytes": 51736,
+   "out": "taxi_vc.glb",
+   "sha256_original": "9f6d0071b80a59fddd2bf38f9ec350b6ad745150136c9c94198c6fcbc4cae708",
+   "sha256_converted": "9fde6125998a181db5099d037278d926835526ff89cc5de3d3bcabd8c71c7c8d"
+  },
+  {
+   "src": "veiculos/bicicleta.glb",
+   "english": "bicycle",
+   "scale": 5.2,
+   "category": "vehicle",
+   "use": "2,3 store / 4,5 park",
+   "tris": 332,
+   "verts": 612,
+   "dims_scaled": [
+    0.83,
+    1.86,
+    3.22
+   ],
+   "min_scaled": [
+    -0.42,
+    0.0,
+    -1.61
+   ],
+   "bytes": 31992,
+   "out": "bicicleta_vc.glb",
+   "sha256_original": "1520bbe087339f2ab6153aac0558b9f495f4eb903f7b6828d79a49b1c923e9a3",
+   "sha256_converted": "346fd6c777b0c2560bb82b76eec041eecdfc420c5c4aef5c2b34e2d2864b418e"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# Videos / renders
+*.mp4
+*.mov
+*.mkv
+output/
+frames/
+frames_*/
+preview/
+
+# Audio renders
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Model weights
+*.gguf
+*.onnx
+*.bin
+*.pt
+*.pth
+*.safetensors
+models/
+
+# Blender / assets (incl. Roblox-terms assets — never commit)
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.rbxm
+*.rbxmx
+assets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets / local config
+.env
+*.env
+*.key
+*.pem
+credentials*
+*secret*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.log

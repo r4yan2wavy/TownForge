@@ -1,0 +1,53 @@
+{
+ "source": "constructive-io/media-engine-library-foley",
+ "license": "CC0 1.0",
+ "url": "https://github.com/constructive-io/media-engine-library-foley",
+ "selected": [
+  {
+   "file": "door.flac",
+   "sha256": "a53a97ead79dbf25dd163f1f791e533b8ddc8656b7bf60aa6eb5aa865a315c80",
+   "bytes": 63034
+  },
+  {
+   "file": "footsteps.flac",
+   "sha256": "263da02c136b1b8812e6ebd12fb45b91fd74e13a537efb46be6cef200e33445c",
+   "bytes": 85468
+  },
+  {
+   "file": "heartbeat.flac",
+   "sha256": "ddf2f497d66ba0388617f95d9e544fe98fabe917b363b83cf7eb264bf679ba17",
+   "bytes": 47403
+  },
+  {
+   "file": "knock.flac",
+   "sha256": "a081ab085770286fbfe012eb80fc456d7f8d154f9cedf9204e2a6d323a222579",
+   "bytes": 22317
+  },
+  {
+   "file": "night.flac",
+   "sha256": "b62c98069390962b6f177d5aede0bf5b5f4469c1d5ae790aeee94d2be7a9358f",
+   "bytes": 1115662
+  },
+  {
+   "file": "riser.flac",
+   "sha256": "e334f1ea055d1f2ec60666e4c312f92909c9f4f4ea5dd67af82bff1442607af6",
+   "bytes": 439506
+  },
+  {
+   "file": "room-tone.flac",
+   "sha256": "8bc8752b491a709a8afa748c23bc9859763e5814fdef32fd931c63391b5d5932",
+   "bytes": 1078540
+  },
+  {
+   "file": "thunder.flac",
+   "sha256": "f7b0da09a089bb93d19f0351126fcd5b11f880a978ef4c40f6f09c80493ead88",
+   "bytes": 346036
+  },
+  {
+   "file": "wind.flac",
+   "sha256": "6acf7dd416515fe5e7822be3b9aa04e04434d8f7d48c00c92449f44d13468778",
+   "bytes": 1392337
+  }
+ ],
+ "commit": "34efd0022ff71510c8c8462722c5673a1f3d8aa3"
+}
