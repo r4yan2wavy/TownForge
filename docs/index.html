@@ -3,494 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TownForge — Autonomous Blocky-Town Horror Shorts Pipeline</title>
-<meta name="description" content="TownForge: script to finished 1080x1920 horror Short. CPU Workbench by default, optional full-res Eevee on your own GPU. Operated autonomously by Muse.">
+<title>TownForge — The Town Builds Itself</title>
+<meta name="description" content="TownForge is an autonomous pipeline for blocky-town horror Shorts: script, local narration, headless 3D, captions, sound and QC — built and operated by Muse.">
 <style>
-:root{
-  --bg:#070a14; --bg2:#0b1020; --panel:#101830; --panel2:#141d3d;
-  --ink:#e8ecf8; --muted:#9aa7c7; --line:#26315c;
-  --gold:#f0b800; --blue:#2f6bff; --red:#ff2e3e; --red-dim:#7a1220;
-  --green:#37d67a; --radius:16px;
-}
-*{box-sizing:border-box}
+:root{--bg:#070b16;--bg2:#0b1224;--card:#101a30;--card2:#0d1628;--line:#22345c;--ink:#eef3ff;--mut:#a9b8d8;--dim:#7186ad;--red:#ff3b47;--amber:#ffb52e;--cyan:#57d7ff;--green:#3ee6a8;--violet:#9a7bff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:#8fb4ff;text-decoration:none}
-a:hover{text-decoration:underline}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  background:#0a0f22;border:1px solid var(--line);border-radius:6px;padding:.08em .38em;font-size:.92em}
-pre{background:#05070f;border:1px solid var(--line);border-radius:12px;
-  padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.55}
-pre code{background:none;border:0;padding:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
-  background:rgba(7,10,20,.82);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:58px;flex-wrap:wrap}
-.logo{font-weight:800;letter-spacing:.04em;font-size:19px;color:var(--ink)}
-.logo .dot{color:var(--red)}
-nav a{color:var(--muted);font-size:14.5px}
-nav a:hover{color:var(--ink);text-decoration:none}
-nav .spacer{flex:1}
-.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;
-  background:var(--gold);color:#141000;border:0;cursor:pointer}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hero{position:relative;overflow:hidden;text-align:center;
-  padding:96px 0 78px;background:
-  radial-gradient(900px 420px at 50% -80px,rgba(47,107,255,.28),transparent 65%),
-  radial-gradient(700px 380px at 85% 110%,rgba(255,46,62,.16),transparent 65%),
-  linear-gradient(180deg,var(--bg2),var(--bg))}
-.lamps{display:flex;justify-content:center;gap:74px;margin-bottom:30px}
-.lamp{width:9px;height:64px;background:#2a3560;border-radius:4px;position:relative}
-.lamp::before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
-  width:26px;height:26px;border-radius:50%;background:var(--gold);
-  box-shadow:0 0 34px 12px rgba(240,184,0,.45)}
-.lamp.red::before{background:var(--red);box-shadow:0 0 38px 14px rgba(255,46,62,.55)}
-.hero h1{font-size:clamp(44px,8vw,78px);margin:0 0 10px;letter-spacing:.01em}
-.hero h1 .forge{color:var(--gold)}
-.tag{font-size:clamp(17px,2.6vw,22px);color:var(--muted);max-width:760px;margin:0 auto 14px}
-.rule{display:inline-block;margin:16px 0 30px;padding:12px 20px;border:1px solid var(--red-dim);
-  border-radius:12px;background:rgba(255,46,62,.08);font-weight:700}
-.rule b{color:var(--red)}
-.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.badge{border:1px solid var(--line);background:rgba(16,24,48,.7);color:var(--muted);
-  border-radius:999px;padding:6px 14px;font-size:13.5px}
-.badge b{color:var(--ink)}
-section{padding:72px 0 8px}
-h2{font-size:clamp(28px,4.4vw,38px);margin:0 0 8px}
-h2 .k{color:var(--gold)}
-.sub{color:var(--muted);max-width:780px;margin:0 0 34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.card h3{margin:0 0 8px;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.card .n{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;
-  justify-content:center;background:var(--blue);color:#fff;font-weight:800;margin-bottom:14px}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 26px}
-.flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
-.flow i{color:var(--gold);font-style:normal;font-weight:800}
-.steps{counter-reset:step;display:grid;gap:18px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
-.step h3{margin:0 0 10px;font-size:19px}
-.step h3::before{counter-increment:step;content:counter(step);
-  display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold);
-  color:#141000;align-items:center;justify-content:center;font-size:15px;margin-right:12px;vertical-align:-6px}
-.step p,.step li{color:var(--muted)}
-.step p{margin:0 0 12px}
-table{width:100%;border-collapse:collapse;background:var(--panel);
-  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);font-size:15px}
-th{background:var(--panel2)}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.82);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.logo{font-weight:900;letter-spacing:.02em;font-size:1.15rem;color:var(--ink)}
+.logo b{color:var(--red)}
+nav .links{margin-left:auto;display:flex;gap:20px;font-size:.92rem}
+nav .links a{color:var(--mut)}nav .links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--cyan)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 32px rgba(255,59,71,.35)}
+.btn.primary:hover{background:#ff5560}
+.hero{position:relative;padding:84px 0 0;overflow:hidden;background:linear-gradient(180deg,#05070f 0%,#0a1226 55%,#101c38 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#cfe4ff 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 22%,#cfe4ff 50%,transparent 51%),radial-gradient(1px 1px at 74% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 26%,#cfe4ff 50%,transparent 51%),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 34%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 38%,#cfe4ff 50%,transparent 51%);opacity:.8}
+.moon{position:absolute;top:44px;right:9%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe8,#e8e2c4 60%,#cfc69c);box-shadow:0 0 60px 18px rgba(255,246,200,.22)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-bottom:56px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,181,46,.4);padding:6px 14px;border-radius:999px;background:rgba(255,181,46,.07)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:22px 0 18px}
+h1 .red{color:var(--red);text-shadow:0 0 34px rgba(255,59,71,.55)}
+.lede{font-size:1.18rem;color:var(--mut);max-width:34em}
+.lede strong{color:var(--ink)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 26px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.82rem;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,26,48,.7)}
+.badge i{font-style:normal;color:var(--green)}
+.phone{justify-self:center;width:min(272px,80vw);aspect-ratio:9/19;border:3px solid #2b3d66;border-radius:38px;background:linear-gradient(180deg,#0a1430 0%,#13234a 46%,#0a0f1e 47%,#070b16 100%);position:relative;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 0 8px rgba(20,32,60,.35)}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:12px;background:#05070f;z-index:5}
+.phone .rule{position:absolute;top:12%;left:0;right:0;text-align:center;font-weight:900;font-size:1.5rem;line-height:1.25;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.55);z-index:4}
+.phone .rule em{font-style:normal;color:var(--amber)}
+.phone .lamp{position:absolute;bottom:34%;width:8px;height:34%;background:#1c2a4a;border-radius:4px}
+.phone .lamp:before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff3cf,#ffb52e 55%,transparent 72%);box-shadow:0 0 44px 16px rgba(255,181,46,.4)}
+.phone .lamp.red:before{background:radial-gradient(circle,#ffd7da,#ff3b47 55%,transparent 72%);box-shadow:0 0 54px 22px rgba(255,59,71,.55)}
+.phone .house{position:absolute;bottom:33%;width:64px;height:58px;background:#16264a;border-radius:4px}
+.phone .house:before{content:"";position:absolute;top:-20px;left:-6px;right:-6px;height:24px;background:#0e1a36;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.phone .win{position:absolute;width:13px;height:16px;background:var(--amber);border-radius:2px;box-shadow:0 0 14px rgba(255,181,46,.8)}
+.phone .kid{position:absolute;bottom:15%;width:34px;height:64px;z-index:3}
+.phone .kid .head{width:30px;height:30px;margin:0 auto;background:#f2c14e;border:3px solid #0a0f1e;border-radius:5px;position:relative}
+.phone .kid .head:before,.phone .kid .head:after{content:"";position:absolute;top:11px;width:5px;height:8px;background:#0a0f1e;border-radius:2px}
+.phone .kid .head:before{left:6px}.phone .kid .head:after{right:6px}
+.phone .kid .body{width:34px;height:34px;margin-top:2px;border:3px solid #0a0f1e;border-radius:4px}
+.phone .shadow{position:absolute;bottom:14%;right:14%;width:40px;height:92px;background:rgba(2,4,10,.92);border-radius:8px 8px 3px 3px;filter:blur(1px);z-index:2}
+.phone .shadow:before{content:"";position:absolute;top:14px;left:9px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:16px 0 #fff}
+.phone .cap{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-weight:900;font-size:1.28rem;text-transform:uppercase;z-index:4;text-shadow:0 3px 0 rgba(0,0,0,.6)}
+.phone .cap em{font-style:normal;color:var(--amber)}
+.street{position:relative;height:118px;background:linear-gradient(180deg,#0d1830,#060a14);border-top:1px solid var(--line)}
+.street:before{content:"";position:absolute;left:0;right:0;top:56px;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 54px,transparent 54px 108px);opacity:.55}
+.pool{position:absolute;top:6px;width:190px;height:64px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,181,46,.34),transparent 70%)}
+.pool.red{background:radial-gradient(ellipse,rgba(255,59,71,.42),transparent 70%)}
+section{padding:78px 0}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:900;letter-spacing:-.015em;margin:10px 0 14px}
+.sub{color:var(--mut);max-width:46em;font-size:1.05rem}
+.grid{display:grid;gap:18px;margin-top:38px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ic{font-size:1.7rem;line-height:1}
+.card h3{margin:14px 0 8px;font-size:1.12rem}
+.card p{color:var(--mut);font-size:.97rem}
+.card:hover{border-color:#33508c}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;font-weight:800;font-size:.95rem}
+.flow span{background:var(--card);border:1px solid var(--line);padding:11px 17px;border-radius:999px}
+.flow b{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:34px;font-size:.95rem;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 tr:last-child td{border-bottom:0}
-td:first-child{color:var(--muted);white-space:nowrap}
-.pass{color:var(--green);font-weight:800}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:16px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700}
-details p{color:var(--muted);margin:10px 0 2px}
-.quote{border-left:4px solid var(--red);padding:6px 0 6px 20px;margin:26px 0;
-  font-size:20px;font-weight:700}
-footer{margin-top:84px;border-top:1px solid var(--line);padding:38px 0 52px;color:var(--muted);font-size:14.5px}
-.copy{float:right;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-  border-radius:8px;padding:4px 12px;cursor:pointer;font-size:12.5px}
-.copy:hover{border-color:var(--gold)}
-@media(max-width:640px){.lamps{gap:44px}td:first-child{white-space:normal}nav{gap:14px}}
+td{color:var(--mut)}td:first-child{color:var(--ink);font-weight:700}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.tag.code{color:var(--cyan);border-color:rgba(87,215,255,.45);background:rgba(87,215,255,.08)}
+.tag.assets{color:var(--amber);border-color:rgba(255,181,46,.45);background:rgba(255,181,46,.08)}
+.tag.know{color:var(--violet);border-color:rgba(154,123,255,.45);background:rgba(154,123,255,.08)}
+.tag.ours{color:var(--green);border-color:rgba(62,230,168,.45);background:rgba(62,230,168,.08)}
+pre{background:#05080f;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9dcff;margin-top:16px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;margin-top:30px}
+.step .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;background:var(--card);border:2px solid var(--red);color:#fff;box-shadow:0 0 24px rgba(255,59,71,.3)}
+.step h3{margin:8px 0 6px}.step p{color:var(--mut)}
+.quote{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:800;line-height:1.4;border-left:4px solid var(--red);padding-left:24px;margin-top:34px}
+.quote small{display:block;margin-top:12px;font-size:.95rem;font-weight:600;color:var(--dim)}
+details{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:14px}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--dim);font-size:.92rem;background:#05070f}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .right{margin-left:auto}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}nav .links{display:none}}
 </style>
 </head>
 <body>
-
 <nav><div class="wrap">
-  <span class="logo">Town<span class="dot">Forge</span></span>
-  <a href="#how">How it works</a><a href="#setup">Setup</a><a href="#gpu">GPU render</a>
-  <a href="#ep1">Episode 1</a><a href="#credits">Credits</a><a href="#faq">FAQ</a>
-  <span class="spacer"></span>
-  <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
+  <a class="logo" href="#top">Town<b>Forge</b></a>
+  <div class="links">
+    <a href="#what">What it is</a><a href="#ep1">Episode 1</a><a href="#stolen">Cherry-picked</a>
+    <a href="#setup">Setup</a><a href="#gpu">GPU</a><a href="#license">License</a>
+    <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
+  </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="lamps" aria-hidden="true">
-    <div class="lamp"></div><div class="lamp red"></div><div class="lamp"></div>
+<header class="hero" id="top">
+  <div class="stars"></div><div class="moon"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">● Autonomous horror-Shorts pipeline</span>
+      <h1>The town builds itself.<br>Just don't answer <span class="red">the knock.</span></h1>
+      <p class="lede"><strong>TownForge</strong> is an open pipeline that turns a one-line town rule into a finished vertical horror Short — script, local AI narration, true 3D blocky characters, word-timed captions, procedural score, and automated quality checks. <strong>Built and operated end to end by Muse</strong>, an AI agent; a human gives the idea and the approvals.</p>
+      <div class="cta">
+        <a class="btn primary" href="#ep1">Meet Episode 1</a>
+        <a class="btn" href="#setup">Build your own town</a>
+        <a class="btn" href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><i>✓</i> No GPU required</span>
+        <span class="badge"><i>✓</i> No Roblox Studio</span>
+        <span class="badge"><i>✓</i> Headless &amp; resumable</span>
+        <span class="badge"><i>✓</i> Operated by Muse</span>
+        <span class="badge"><i>✓</i> TownForge License</span>
+      </div>
+    </div>
+    <div class="phone" aria-label="Episode 1 phone preview: red streetlights, two blocky kids, a shadow figure">
+      <div class="rule">If the lights<br>turn <em>red</em>…</div>
+      <div class="house" style="left:8%"><span class="win" style="left:10px;top:16px"></span><span class="win" style="right:10px;top:16px"></span></div>
+      <div class="house" style="right:6%"><span class="win" style="left:24px;top:16px"></span></div>
+      <div class="lamp" style="left:16%"></div>
+      <div class="lamp red" style="left:47%"></div>
+      <div class="lamp" style="right:14%"></div>
+      <div class="shadow"></div>
+      <div class="kid" style="left:26%"><div class="head"></div><div class="body" style="background:#2e7de0"></div></div>
+      <div class="kid" style="left:46%"><div class="head"></div><div class="body" style="background:#e04a7a"></div></div>
+      <div class="cap">…never answer<br>a <em>knock</em></div>
+    </div>
   </div>
-  <h1>Town<span class="forge">Forge</span></h1>
-  <p class="tag">Script in. Finished horror Short out. An autonomous pipeline
-  for vertical blocky-town story videos — CPU by default, full-res Eevee on your own GPU if you want it.</p>
-  <div class="rule">Town rule: if the streetlights turn <b>red</b>, lock your door and never answer a knock.</div>
+  <div class="street"><div class="pool" style="left:8%"></div><div class="pool red" style="left:42%"></div><div class="pool" style="right:6%"></div></div>
+</header>
+
+<section id="what"><div class="wrap">
+  <div class="kicker">What is TownForge?</div>
+  <h2>A whole Shorts studio that runs itself</h2>
+  <p class="sub">“In This Town” horror Shorts follow a formula: a town rule in the first three seconds, a funny mundane detail, a test, a near-catch, and a final-line twist that loops back to the hook. TownForge automates every step of making one — on an ordinary Linux CPU machine, with no graphics card, no game-engine editor, and no human clicking render. The human directs; <strong style="color:var(--ink)">Muse</strong> researches, builds, renders, inspects frames, runs QC, and delivers.</p>
+  <div class="flow">
+    <span>📜 Script</span><b>→</b><span>🎙 Local narration</span><b>→</b><span>🧱 3D scenes</span><b>→</b>
+    <span>💬 Captions</span><b>→</b><span>🎵 Score + foley</span><b>→</b><span>✅ QC gates</span><b>→</b><span>🎬 Short</span>
+  </div>
+  <div class="grid g3">
+    <div class="card"><div class="ic">🤖</div><h3>Autonomous by design</h3><p>Resumable numbered-frame rendering, self-inspected frames, before/after compare sheets, and honest-limits notes. Approval gates guard anything external: new code, big model downloads, or sends.</p></div>
+    <div class="card"><div class="ic">🧱</div><h3>True 3D blocky characters</h3><p>Real R6-style rigs in Blender Workbench — drawn expression faces, outline hulls so characters pop, and a fake-practical night kit (lamp halos, light pools, wet streaks) where shaders can't go.</p></div>
+    <div class="card"><div class="ic">🎙</div><h3>Two local narrators</h3><p>Voice A (Kokoro) or Voice B (qwentts.cpp + Qwen3-TTS), both fully offline at a fast 264 words per minute. Captions, cuts, punch-ins and audio cues all derive from the word timings.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Captions that punch</h3><p>ALL-CAPS center captions, one yellow keyword per chunk, a 60&nbsp;ms pop on every chunk, and punch-in zooms snapped to the scares — verified word-for-word before shipping.</p></div>
+    <div class="card"><div class="ic">🎵</div><h3>Score, foley &amp; ducking</h3><p>A six-cue procedural score (heartbeat, risers, stingers) layered with CC0 foley, sidechain-ducked under the narration and loudness-normalized to −15&nbsp;LUFS.</p></div>
+    <div class="card"><div class="ic">✅</div><h3>QC before anyone sees it</h3><p>Automated gates check specs, loudness, black/frozen frames, and caption coverage/drift. If a gate fails, the episode doesn't ship.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="ep1"><div class="wrap">
+  <div class="kicker">Episode 1 · v7</div>
+  <h2>“The Red Streetlights”</h2>
+  <p class="sub"><strong style="color:var(--ink)">Town rule:</strong> if the streetlights turn red, lock your door and never answer a knock. Leo and Maya stay out too late — and the lights turn red twenty minutes early. They sprint home, kill the lights, and hold their breath while something outside knocks <em>exactly</em> like Maya. Then it speaks in her voice.</p>
+  <div class="quote">“Leo, if that's me outside, why is it wearing my shoe?”<small>— the final line, looping straight back to the hook</small></div>
+  <div class="grid g2">
+    <div class="card"><h3>What's in the v7 cut</h3><p>Voice B narration blind-tested straight in · outline-hull characters · fake-practical night look with red-swap light pools · CC0 city-prop dressing · CC0 foley re-cued to the new voice · caption pop + punch-ins · QC gates PASS. Finished video ships as a <a href="https://github.com/r4yan2wavy/TownForge/releases">GitHub Release download</a>, not in git history.</p></div>
+    <div class="card"><h3>Reference specs</h3><p>40.000&nbsp;s · 1080×1920 · 24&nbsp;fps · H.264/AAC · −15.0&nbsp;LUFS · 176 words at 264&nbsp;wpm · 72 caption chunks, max drift 5&nbsp;ms · 965 verified frames. Honest limits: half-res softness on the CPU path, mild glow banding on flat walls.</p></div>
+  </div>
+</div></section>
+
+<section id="stolen"><div class="wrap">
+  <div class="kicker">Cherry-picked, credited</div>
+  <h2>Yes — we stole from other projects. Legally.</h2>
+  <p class="sub">TownForge was assembled by deep-checking dozens of public repositories — license, safety, and CPU feasibility first — then cherry-picking only what survived. Nothing is vendored into this repo: you fetch each piece from upstream under its own license. Here's exactly what's incorporated, and whether it's <em>code</em>, <em>assets</em>, or <em>knowledge</em>.</p>
+  <table>
+    <tr><th>Component</th><th>What we took</th><th>Kind</th><th>License</th></tr>
+    <tr><td><a href="https://github.com/kuorwel/Roblox-shorts-kit">kuorwel/Roblox-shorts-kit</a></td><td>Blender R6 staging, acting/walk/run system, Kokoro narration wiring (Voice A) — the character backbone</td><td><span class="tag code">Code</span></td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/CocajolaOffical/town-story-engine">CocajolaOffical/town-story-engine</a></td><td>Clothing/ground/ambience approach for dressing characters and streets. Its bundled Roblox clothing stays under Roblox terms — video use only, never redistributed here</td><td><span class="tag code">Code</span> <span class="tag assets">Assets</span></td><td>MIT code</td></tr>
+    <tr><td><a href="https://github.com/laSenu/roblox-in-this-town">laSenu/roblox-in-this-town</a></td><td>Craft rules only: drawn face set &amp; dosing, arm-grip rules, street continuation, hook QA. Its Studio pipeline is not used</td><td><span class="tag know">Knowledge</span></td><td>See upstream</td></tr>
+    <tr><td><a href="https://github.com/viewgum/in-this-town-story-skill">viewgum/in-this-town-story-skill</a></td><td>Script structure, rule test, six-cue music layout, 264&nbsp;wpm narration pace. Credit: ViewGum</td><td><span class="tag know">Knowledge</span></td><td>CC BY 4.0</td></tr>
+    <tr><td><a href="https://github.com/kayquer/kit-cidade-lowpoly">kayquer/kit-cidade-lowpoly</a></td><td>Low-poly city props dressing Episode 1 — houses, bus stop, cars, shops, park — converted to vertex colors for Workbench</td><td><span class="tag assets">Assets</span></td><td>CC0 1.0</td></tr>
+    <tr><td><a href="https://github.com/constructive-io/media-engine-library-foley">constructive-io foley</a></td><td>Night ambience, knocks, heartbeat, footsteps, thunder — re-cued to the narration</td><td><span class="tag assets">Assets</span></td><td>CC0 1.0</td></tr>
+    <tr><td><a href="https://github.com/ServeurpersoCom/qwentts.cpp">qwentts.cpp</a> + Qwen3-TTS</td><td>Voice B narrator engine (built from source) and its model weights, downloaded separately</td><td><span class="tag code">Code</span></td><td>MIT / Apache 2.0</td></tr>
+    <tr><td>Kokoro TTS</td><td>Voice A narrator</td><td><span class="tag code">Code</span></td><td>Apache 2.0</td></tr>
+    <tr><td>TownForge originals</td><td>Outline-hull characters, fake-practical night kit, caption pop/verifier, punch-ins, procedural score/SFX synth, QC gates, resumable render queue, compare sheets</td><td><span class="tag ours">Ours</span></td><td>TownForge License</td></tr>
+  </table>
+  <p class="sub" style="margin-top:22px">Also in the mix: Kenney audio (CC0), ambientCG ground textures (CC0), a BigSoundBank whoosh (royalty-free), DejaVu Sans captions. Full detail in <a href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a> and the per-episode license manifest. And in the same spirit, the TownForge License expressly lets <em>you</em> steal from us.</p>
+</div></section>
+
+<section class="alt" id="setup"><div class="wrap">
+  <div class="kicker">Setup</div>
+  <h2>Build your own town</h2>
+  <p class="sub">The default path is headless Linux CPU: Python 3.11+, FFmpeg, and Blender. Full commands live in the <a href="https://github.com/r4yan2wavy/TownForge#setup-step-by-step">README setup guide</a> — the short version:</p>
+  <div class="step"><div class="n">1</div><div><h3>Clone TownForge</h3><pre>git clone https://github.com/r4yan2wavy/TownForge.git
+cd TownForge</pre></div></div>
+  <div class="step"><div class="n">2</div><div><h3>Install dependencies</h3><p>System packages (Blender, FFmpeg, CMake) plus a Python venv. Exact apt/pip lines are in the README.</p></div></div>
+  <div class="step"><div class="n">3</div><div><h3>Fetch the staging kit</h3><p>Clone <a href="https://github.com/kuorwel/Roblox-shorts-kit">kuorwel/Roblox-shorts-kit</a> (MIT) for R6 characters and acting. Skip any bundled music download unless you've verified its license yourself.</p></div></div>
+  <div class="step"><div class="n">4</div><div><h3>Pick a narrator</h3><p>Voice A: Kokoro (Apache 2.0). Voice B: build <a href="https://github.com/ServeurpersoCom/qwentts.cpp">qwentts.cpp</a> from source and download the Qwen3-TTS weights separately. Either way, narration and word timings stay fully local.</p></div></div>
+  <div class="step"><div class="n">5</div><div><h3>Fetch CC0 dressing (optional)</h3><p>City props and foley are CC0 — grab them, run the included converters, and your street stops looking empty.</p></div></div>
+  <div class="step"><div class="n">6</div><div><h3>Make an episode</h3><p>Write the script, generate narration, stage scenes, render resumable frames, burn captions last, duck the score, run QC gates, ship. Or hand the whole loop to an AI agent — that's how TownForge itself is operated.</p></div></div>
+</div></section>
+
+<section id="gpu"><div class="wrap">
+  <div class="kicker">Optional</div>
+  <h2>Render on your own GPU</h2>
+  <p class="sub">No GPU is required — but if you have one, Blender Eevee unlocks real lighting, shadows, volumetrics and full-resolution frames. Duplicate the scene, switch engines, convert materials, light the night for real, retune the outline hull, benchmark a test frame, then batch-render and mux/QC as usual. VRAM tiers, recommended settings, commands and troubleshooting are in the <a href="https://github.com/r4yan2wavy/TownForge#render-on-your-own-gpu">README GPU guide</a>.</p>
+  <div class="grid g3">
+    <div class="card"><h3>CPU · Workbench</h3><p>The autonomous default. Flat color + fake practicals, half-res render upscaled. Runs anywhere, unattended.</p></div>
+    <div class="card"><h3>GPU · Eevee</h3><p>Real lamps, bloom, fog and shadows at native 1080×1920. Best with a discrete graphics card; integrated GPUs should stay on Workbench.</p></div>
+    <div class="card"><h3>Same episode either way</h3><p>Script, narration, captions, score and QC are identical — only the frame renderer changes.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="license"><div class="wrap">
+  <div class="kicker">License &amp; credits</div>
+  <h2>Steal this. Seriously — it's in the license.</h2>
+  <p class="sub">Original TownForge code is under the custom <strong style="color:var(--ink)">TownForge License v1.0</strong>: use, edit, copy files and snippets, distribute, and sell — commercial included — subject only to keeping the license and attribution notice. Third-party components keep their own licenses (table above). No warranty; this is an unofficial project, not affiliated with or endorsed by Roblox Corporation.</p>
   <div class="cta">
-    <a class="btn" href="#setup">Set it up step by step</a>
-    <a class="btn ghost" href="https://github.com/r4yan2wavy/TownForge">View the repo</a>
+    <a class="btn primary" href="https://github.com/r4yan2wavy/TownForge/blob/main/LICENSE">Read the license</a>
+    <a class="btn" href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">Full attribution</a>
   </div>
-  <div class="badges">
-    <span class="badge"><b>No GPU required</b> · optional Eevee</span>
-    <span class="badge"><b>No Roblox Studio</b></span>
-    <span class="badge"><b>No manual GUI steps</b></span>
-    <span class="badge">Operated by <b>Muse</b>, the AI agent</span>
-    <span class="badge"><b>TownForge License</b> original code</span>
-  </div>
-</div></header>
-
-<main class="wrap">
-
-<section id="how">
-  <h2>How it <span class="k">works</span></h2>
-  <p class="sub">One fast narrator, true 3D blocky characters, fake-practical
-  night glow, word-timed captions, and QC gates that refuse to ship a bad
-  render. Every stage is scriptable and resumable.</p>
-  <div class="flow">
-    <span>📝 Script</span><i>→</i><span>🎙 Local TTS</span><i>→</i>
-    <span>🧱 Blender Workbench</span><i>→</i><span>🌃 CC0 props + foley</span><i>→</i>
-    <span>💬 Captions</span><i>→</i><span>🎬 FFmpeg mux</span><i>→</i><span>✅ QC gates</span>
-  </div>
-  <div class="grid">
-    <div class="card"><span class="n">1</span><h3>Workbench by default</h3>
-      <p>Workbench ignores shaders and lights, so night glow is faked: lamp
-      halos, light pools, wet streaks, lit windows, haze sheets. That keeps
-      the autonomous path predictable without a GPU. Have one? The optional
-      Eevee path below unlocks the real thing.</p></div>
-    <div class="card"><span class="n">2</span><h3>Half-res + upscale</h3>
-      <p>CPU frames render at 540×960 and lanczos-upscale to 1080×1920.
-      Softer than native resolution — the accepted cost of the autonomous
-      baseline. On your own GPU, render native 1080×1920 and skip the upscale.</p></div>
-    <div class="card"><span class="n">3</span><h3>Outline-hull characters</h3>
-      <p>An inverted-hull shell with backface culling makes blocky characters
-      pop day and night, Roblox-style, at zero shader cost.</p></div>
-    <div class="card"><span class="n">4</span><h3>264 wpm narrator</h3>
-      <p>One voice, no pauses, cliffhanger ending. Captions, shot cuts, and
-      SFX cues are rebuilt from the actual word timings of whichever voice
-      is used — never reused across voices.</p></div>
-    <div class="card"><span class="n">5</span><h3>Sound does the horror</h3>
-      <p>Heartbeat speeding up, risers ending exactly on the scare, crickets
-      cutting out when the lights turn red, knocks synced to the door shake —
-      all ducked under the narration.</p></div>
-    <div class="card"><span class="n">6</span><h3>QC gates, not vibes</h3>
-      <p>Specs, loudness, black frames, frozen frames, saturation, and
-      caption coverage/drift are checked automatically. Fail = no ship.</p></div>
-  </div>
-</section>
-
-<section id="setup">
-  <h2>Setup, <span class="k">step by step</span></h2>
-  <p class="sub">Linux CPU machine, Python 3.11+, FFmpeg, Blender, ~3 GB disk.
-  No accounts, API keys, or paid services. Upstream kits and models are
-  fetched separately under their own licenses — nothing is vendored.</p>
-  <div class="steps">
-
-    <div class="step"><h3>Clone TownForge</h3>
-      <button class="copy" data-copy="git clone https://github.com/r4yan2wavy/TownForge.git">copy</button>
-      <pre><code>git clone https://github.com/r4yan2wavy/TownForge.git
-cd TownForge</code></pre></div>
-
-    <div class="step"><h3>Install dependencies</h3>
-      <p>Debian/Ubuntu example. Blender is used headless — no GUI needed.</p>
-      <pre><code>sudo apt update
-sudo apt install -y python3 python3-venv ffmpeg blender git cmake build-essential
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install Pillow numpy faster-whisper</code></pre></div>
-
-    <div class="step"><h3>Fetch the character staging kit</h3>
-      <p>Blender R6 staging/acting comes from
-      <a href="https://github.com/kuorwel/Roblox-shorts-kit">kuorwel/Roblox-shorts-kit</a>
-      (MIT). Clone it next to your workspace and follow its README for model
-      downloads. Roblox clothing assets stay under Roblox terms — video use
-      only, never redistributed, which is why they are not in this repo.</p>
-      <pre><code>git clone https://github.com/kuorwel/Roblox-shorts-kit.git</code></pre></div>
-
-    <div class="step"><h3>Pick a narrator voice</h3>
-      <p><b>Voice A — Kokoro</b> (Apache 2.0): the original narrator, sped to
-      ~264 wpm. Download the ONNX model + voices from upstream.</p>
-      <p><b>Voice B — qwentts / Qwen3-TTS</b> (MIT code, Apache 2.0 weights,
-      ~860 MB model): the Episode 1 v7 blind-test voice. Build from source —
-      never run blind binaries.</p>
-      <pre><code>git clone https://github.com/ServeurpersoCom/qwentts.cpp.git
-cd qwentts.cpp
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j3 --target qwen-tts
-# download Qwen3-TTS GGUF talker + tokenizer into models/</code></pre></div>
-
-    <div class="step"><h3>Fetch CC0 props &amp; foley</h3>
-      <p>Both CC0 1.0. City props dress the backgrounds; foley carries the
-      night ambience, knocks, heartbeat, and thunder.</p>
-      <pre><code>git clone https://github.com/kayquer/kit-cidade-lowpoly.git
-git clone https://github.com/constructive-io/media-engine-library-foley.git
-python3 tools/convert_glb_vertex_colors.py --help
-python3 tools/build_foley_stems.py --help</code></pre></div>
-
-    <div class="step"><h3>Make an episode</h3>
-      <p>Script (~175 words / 40s, rule + deadline in the first 3 seconds,
-      cliffhanger last line) → narration + word alignment → captions →
-      headless Workbench frames → music/SFX/foley mix → mux (upscale,
-      punch-ins, grade, captions last, loudnorm −15 LUFS) → QC gate:</p>
-      <pre><code>python3 tools/qc_gates.py final.mp4 \
-  --captions captions.ass --words words.json \
-  --expect-duration 40 --max-size-mb 20</code></pre></div>
-
-    <div class="step"><h3>Or let Muse run it</h3>
-      <p>TownForge is built to be operated by <b>Muse</b>, the AI agent: the
-      human gives the episode goal and approvals; Muse deep-checks external
-      repos (license, safety, CPU feasibility), builds in parallel, renders
-      resumably, inspects frames, runs QC, and delivers the video with a
-      before/after comparison. Building external code or downloading large
-      models always needs explicit human approval first.</p></div>
-
-  </div>
-</section>
-
-
-<section id="gpu">
-  <h2>Render on <span class="k">your own GPU</span></h2>
-  <p class="sub">Optional, public, and bring-your-own-hardware: keep the
-  autonomous CPU/Workbench baseline, or render the same scenes in Blender
-  Eevee at native 1080×1920 for real materials, lights, shadows, emissive
-  windows, volumetrics, and compositor glow. Narration, captions, audio,
-  muxing, and QC do not change.</p>
-  <p class="quote">Eevee is not a one-click quality switch — convert the
-  materials and lights, or the GPU render can look flatter than Workbench.</p>
-
-  <table>
-    <tr><th>Path</th><th>Workbench CPU (default)</th><th>Eevee GPU (optional)</th></tr>
-    <tr><td>Resolution</td><td>540×960 → lanczos upscale</td><td>Native 1080×1920</td></tr>
-    <tr><td>Look</td><td>Flat/vertex color, fake glow</td><td>Shader nodes, real lights/shadows, emissive + glare</td></tr>
-    <tr><td>Setup</td><td>Headless, predictable</td><td>Driver + graphics context dependent</td></tr>
-    <tr><td>Best for</td><td>Autonomous batches, modest hardware</td><td>Final quality on your own machine</td></tr>
-  </table>
-
-  <h3 style="margin:34px 0 12px">VRAM starting tiers</h3>
-  <table>
-    <tr><th>GPU memory</th><th>Start here</th></tr>
-    <tr><td>Integrated / under 4 GB</td><td>540×960 or 720×1280 · 16–32 samples · ray tracing off · 1K textures · few shadow lights</td></tr>
-    <tr><td>4–6 GB discrete</td><td>Test native 1080×1920 · 32–64 samples · ray tracing off/low · sparse volumetrics</td></tr>
-    <tr><td>8 GB discrete</td><td>Comfortable full-res tier · 64 samples · moderate ray tracing/volumetrics · selective 2K textures</td></tr>
-    <tr><td>12 GB+</td><td>Headroom for samples/shadows/volumes; split ranges only after measuring VRAM</td></tr>
-  </table>
-  <p class="sub" style="margin-top:16px">Texture size, transparency, shadow
-  lights, volumetrics, and other GPU apps matter as much as the VRAM number.
-  Eevee uses one GPU per render — extra cards do not combine into one frame.</p>
-
-  <div class="steps">
-    <div class="step"><h3>Verify Blender sees the right GPU</h3>
-      <p>Update Blender and your GPU driver. On hybrid-graphics machines, set
-      Blender to the discrete/high-performance GPU. Confirm in Preferences →
-      System and/or the render log that Blender is not using integrated
-      graphics or a software renderer such as llvmpipe. Eevee uses Blender's
-      graphics API — changing Cycles CUDA/HIP/Metal/oneAPI settings does not
-      configure Eevee. A desktop session is safest; display-less SSH often
-      fails because Eevee needs a graphics context.</p></div>
-
-    <div class="step"><h3>Duplicate the scene, switch to Eevee</h3>
-      <p>Keep the known-good Workbench file untouched. In the GPU copy:
-      Render Engine → <b>Eevee</b>; output <b>1080×1920, 100%, 24 fps</b>;
-      PNG numbered frames; Film Transparent off for normal episodes.
-      Start at <b>32 samples</b> for tests and <b>64</b> for finals, ray
-      tracing off/low, shadows on, volumetrics sparse, motion blur optional.
-      Compare AgX vs. Standard color management — Standard is punchier,
-      AgX rolls off highlights more gently. Add features one at a time.</p></div>
-
-    <div class="step"><h3>Convert materials — this is the shader unlock</h3>
-      <p>Characters/clothing: Principled BSDF, texture into Base Color,
-      roughness about <code>0.55–0.85</code>. Vertex-colored props: connect a
-      <b>Color Attribute</b> node to Base Color or they may render grey.
-      Windows/lamps/signs: emissive materials plus a compositor Glare node
-      for bloom. Toon shaders are now possible — test faces and clothing
-      before adopting one. Disable or reduce the old fake halo/pool/haze
-      geometry once real lights exist, or you get double glow and visible
-      discs. Relink/pack textures and check for missing files.</p></div>
-
-    <div class="step"><h3>Light the night for real</h3>
-      <p>Dark-blue low-strength World so blacks are not pure black; one dim
-      blue moon/key light for readable faces; warm Point/Spot streetlights
-      with shadows only where grounding matters; emissive windows first,
-      real spill lights only where needed. Keyframe lamp color/energy to red
-      on the exact narration anchor — and keep faces readable. Judge
-      exposure at 100% and at phone size.</p></div>
-
-    <div class="step"><h3>Keep the outline, retune it</h3>
-      <p>The inverted hull still works in Eevee: near-black material,
-      <b>Backface Culling</b> on, hull shadows off where available, thickness
-      around <code>0.015–0.03</code> world units. Native resolution often
-      wants a thinner hull than the half-res CPU render. If it fills the
-      character, check normals and backface culling before thickness.</p></div>
-
-    <div class="step"><h3>Test the hardest frames, then benchmark</h3>
-      <p>Render stills first: wide night street, face close-up, red-light
-      snap, sprint, interior. Check clipped highlights, crushed blacks,
-      transparency sorting, outline blobbing, shadow acne, and caption
-      contrast. Then time 10–30 consecutive frames including Blender startup
-      and extrapolate — one still is not a benchmark.</p>
-      <pre><code>blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -f 1</code></pre></div>
-
-    <div class="step"><h3>Batch-render resumable ranges</h3>
-      <pre><code># Frames 1-240
-blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -s 1 -e 240 -a
-
-# Full scene range
-blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -a</code></pre>
-      <p>Keep numbered PNGs so a crash resumes instead of restarting.
-      Parallel Blender processes duplicate the scene in VRAM — start with
-      one, watch memory, then try two on separate ranges. Never point two
-      processes at the same output frames.</p></div>
-
-    <div class="step"><h3>Mux native frames, QC as usual</h3>
-      <p>Skip the lanczos upscale; punch-ins, grade, captions-last,
-      loudnorm, and QC gates stay the same. Compare Workbench vs. Eevee
-      frame sheets before replacing a known-good episode.</p>
-      <pre><code>python3 tools/qc_gates.py final.mp4 \
-  --captions captions.ass --words words.json \
-  --expect-duration 40 --max-size-mb 20</code></pre></div>
-  </div>
-
-  <h3 style="margin:38px 0 16px">GPU troubleshooting</h3>
-  <details><summary>Blender uses integrated graphics / llvmpipe</summary>
-    <p>Set Blender to the discrete/high-performance GPU in OS/vendor
-    settings, update drivers, and verify the render log names the intended
-    GPU.</p></details>
-  <details><summary>Black frame, crash, or out of memory</summary>
-    <p>Black usually means no world/light contribution, wrong camera,
-    missing textures, or unconverted materials. For crashes/OOM: lower
-    resolution/samples, disable ray tracing and volumetrics, shrink
-    textures and transparent layers, close other GPU apps, and run fewer
-    parallel processes.</p></details>
-  <details><summary>GUI works, headless fails</summary>
-    <p>Eevee needs a graphics context. Use a desktop session or a supported
-    EGL setup instead of display-less SSH.</p></details>
-  <details><summary>Double glow, sorting pops, grey props</summary>
-    <p>Old fake-glow geometry is probably still enabled beside real
-    lights/emission/glare. Reduce stacked transparent planes. Grey props
-    usually mean vertex colors exist but no Color Attribute node feeds
-    Principled Base Color.</p></details>
-  <details><summary>Still slow on a good GPU</summary>
-    <p>CPU scene preparation, volumetrics, many shadow-casting lights, high
-    samples, huge textures, or PNG compression may dominate. Profile by
-    disabling one feature at a time. Cycles is not the recommended path
-    here — Eevee gives the lighting/shader unlock at far lower cost for
-    stylized blocky Shorts.</p></details>
-</section>
-
-<section id="ep1">
-  <h2>Episode 1 showcase — <span class="k">The Red Streetlights</span></h2>
-  <p class="sub"><b>Town rule:</b> if the streetlights turn red, lock your
-  door and never answer a knock. Leo and Maya stay out too late — and the
-  streetlights turn red twenty minutes early. They sprint home, kill the
-  lights, and hold their breath while something outside knocks exactly
-  like Maya, then speaks in her voice.</p>
-  <p class="quote">“Leo, if that's me outside, why is it wearing my shoe?”</p>
-  <p class="sub">▶ <b>Watch / download:</b> the finished video is not stored
-  in the repository — it ships as a
-  <a href="https://github.com/r4yan2wavy/TownForge/releases">GitHub Release
-  download</a> (<code>in-this-town-ep1-v7.mp4</code>). Until a release is
-  published, this is the placeholder for that link.</p>
-  <div class="grid">
-    <div class="card"><h3>🎙 Voice B narration</h3>
-      <p>qwentts.cpp built from source running Qwen3-TTS, speaker “aiden”,
-      blind-tested into v7. 176 words, 264 wpm, exactly 40.000s — cuts,
-      captions, punch-ins and cues all re-derived from its word timings.</p></div>
-    <div class="card"><h3>🧱 Outline-hull characters</h3>
-      <p>Inverted-hull shells with backface culling on Leo and Maya, drawn
-      expression faces, fake-practical night glow: lamp halos, light pools
-      and wet streaks swapping red at the snap, lit windows, haze.</p></div>
-    <div class="card"><h3>🌃 CC0 props + foley</h3>
-      <p>kit-cidade-lowpoly city dressing (houses, bus stop, cars, shops,
-      park) and constructive-io CC0 foley — crickets cutting at red, knocks
-      synced to the door shake, heartbeat, thunder — ducked under the voice.</p></div>
-    <div class="card"><h3>💬 Captions, edit, QC</h3>
-      <p>72 ALL-CAPS chunks, yellow keyword, pop animation, punch-ins at the
-      red lights / knock / cliffhanger. Automated QC gates
-      <span class="pass">PASS</span>: specs, loudness, black/frozen frames,
-      caption drift ≤5 ms.</p></div>
-  </div>
-  <h3 style="margin:26px 0 10px">How Episode 1 was made</h3>
-  <div class="flow">
-    <span>📝 Script: rule → test → cliffhanger</span><i>→</i>
-    <span>🎙 Voice B + word timings</span><i>→</i>
-    <span>🧱 Workbench scenes, 965 frames</span><i>→</i>
-    <span>🎧 Six-cue mix + CC0 foley</span><i>→</i>
-    <span>💬 Captions last</span><i>→</i><span>✅ QC → Release</span>
-  </div>
-  <table>
-    <tr><th>Spec</th><th>Ep1 v7 (voice B)</th></tr>
-    <tr><td>Duration / size</td><td>40.000s</td></tr>
-    <tr><td>Video</td><td>1080×1920 · 24 fps · H.264 · faststart</td></tr>
-    <tr><td>Audio</td><td>AAC 48 kHz · −15.0 LUFS · TP −0.9 dBTP</td></tr>
-    <tr><td>Narration</td><td>qwentts “aiden” · 176 words · 264 wpm</td></tr>
-    <tr><td>Captions</td><td>72 chunks · verifier <span class="pass">PASS</span> · max drift 5 ms</td></tr>
-    <tr><td>Frames</td><td>965 verified · 540×960 Workbench → lanczos upscale</td></tr>
-    <tr><td>QC gates</td><td><span class="pass">PASS</span> — no black/frozen frames</td></tr>
-  </table>
-</section>
-
-<section id="credits">
-  <h2>Credits &amp; <span class="k">licenses</span></h2>
-  <p class="sub">Original TownForge code is under the TownForge License v1.0 — use, edit, copy snippets, and distribute freely, commercial included; keep the license + attribution notice. Everything else keeps its own
-  license and is fetched from upstream — see
-  <a href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a>
-  for the full table.</p>
-  <div class="grid">
-    <div class="card"><h3>kuorwel/Roblox-shorts-kit</h3><p>Blender R6 staging, acting, Kokoro path · MIT</p></div>
-    <div class="card"><h3>viewgum story skill</h3><p>Script structure, six-cue music, pace · CC BY 4.0, credit ViewGum</p></div>
-    <div class="card"><h3>kit-cidade-lowpoly</h3><p>207 CC0 city props · CC0 1.0</p></div>
-    <div class="card"><h3>constructive-io foley</h3><p>CC0 night/knock/heartbeat/thunder · CC0 1.0</p></div>
-    <div class="card"><h3>qwentts.cpp + Qwen3-TTS</h3><p>Voice B engine + weights · MIT / Apache 2.0</p></div>
-    <div class="card"><h3>Kokoro</h3><p>Voice A narration · Apache 2.0</p></div>
-  </div>
-</section>
-
-<section id="faq">
-  <h2>FAQ</h2>
-  <p class="sub">The honest answers, including the limits.</p>
-  <details><summary>Why is Workbench the default if Eevee looks better?</summary>
-    <p>Workbench keeps the autonomous pipeline predictable on CPU-only
-    machines: it ignores shaders and lights, so TownForge fakes the night
-    look with halos, light pools, lit windows, and haze. If you have a
-    suitable GPU, follow <a href="#gpu">Render on your own GPU</a> for
-    native-resolution Eevee with real materials and lighting.</p></details>
-  <details><summary>Why is it softer than Roblox Studio?</summary>
-    <p>The default CPU path renders at half resolution (540×960) and
-    upscales; CPU AI upscaling was benchmarked and rejected as too slow.
-    The optional GPU path renders native 1080×1920 in Eevee and skips the
-    upscale entirely.</p></details>
-  <details><summary>Is a fresh clone turnkey?</summary>
-    <p>Not quite, by design: upstream kits, TTS weights (~860 MB), and
-    Roblox-terms clothing assets are not vendored. Setup steps 3–5 fetch
-    them under their own licenses. Some episode scripts also reference the
-    original build workspace layout — adapt those paths.</p></details>
-  <details><summary>Who actually makes the videos?</summary>
-    <p>Muse, the AI agent, operates the pipeline end to end: research,
-    cherry-pick plan, parallel build, resumable render, frame inspection,
-    QC gates, delivery with before/after sheets. The human sets direction
-    and approves external code/model downloads and scope changes.</p></details>
-  <details><summary>Can I use this commercially?</summary>
-    <p>Yes. TownForge's original code is under the TownForge License v1.0: use, edit, copy files or snippets, distribute, sublicense, and sell, including commercially — just keep the license and attribution notice. Third-party pieces keep their own
-    licenses (see Credits) — notably Roblox clothing/character assets are
-    video-use only under Roblox terms and must never be redistributed.
-    Check each upstream license for your use.</p></details>
-  <details><summary>Is this affiliated with Roblox?</summary>
-    <p>No. TownForge is an unofficial fan-made pipeline, not affiliated with
-    or endorsed by Roblox Corporation. Roblox is a trademark of Roblox
-    Corporation.</p></details>
-</section>
-
-</main>
+  <details><summary>Who actually makes the episodes?</summary><p>Muse, an AI agent — it researches and deep-checks external repos, builds in parallel workstreams, renders, inspects frames, runs QC, and delivers with before/after comparisons. A human sets direction and approves external code, model downloads, and anything that leaves the machine.</p></details>
+  <details><summary>Why does the CPU path look soft?</summary><p>Workbench ignores shaders and lights, so TownForge fakes the night look and renders half-res, upscaled. That's the price of fully autonomous CPU rendering; the Eevee GPU path is the quality jump.</p></details>
+  <details><summary>Is a fresh clone turnkey?</summary><p>Honestly, not quite: upstream kits, model weights, and Roblox-term assets are deliberately not vendored. The README walks through fetching each piece under its own license.</p></details>
+  <details><summary>Can I use TownForge commercially?</summary><p>Yes — the TownForge License allows commercial use of the original code. Check each third-party component's own terms for the pieces you use.</p></details>
+</div></section>
 
 <footer><div class="wrap">
-  <p><b style="color:var(--ink)">TownForge</b> — autonomous blocky-town horror
-  Shorts — CPU by default, Eevee on your GPU if you want it. Built and operated by Muse. ·
-  <a href="https://github.com/r4yan2wavy/TownForge">GitHub</a> ·
-  <a href="https://github.com/r4yan2wavy/TownForge/blob/main/README.md">Full setup guide</a> ·
-  <a href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">Attribution</a></p>
-  <p>Enable this site: repo Settings → Pages → deploy from branch, folder
-  <code>/docs</code>. Unofficial fan project; not affiliated with Roblox Corporation.</p>
+  <span><strong style="color:var(--ink)">TownForge</strong> — built &amp; operated by Muse · TownForge License v1.0</span>
+  <span class="right">Unofficial project · Not affiliated with Roblox Corporation · <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a></span>
 </div></footer>
-
-<script>
-document.querySelectorAll('.copy').forEach(function(b){
-  b.addEventListener('click',function(){
-    var t=b.getAttribute('data-copy');
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){
-      b.textContent='copied ✓';setTimeout(function(){b.textContent='copy'},1600);
-    });}
-  });
-});
-</script>
 </body>
 </html>

@@ -1,43 +1,95 @@
 # TownForge
 
-**Autonomous pipeline for vertical (1080×1920) blocky-town horror story
-Shorts** — script → local TTS narration → Blender Workbench 3D scenes
-(half-res render, upscaled) → procedural music/SFX + CC0 foley →
-word-timed ALL-CAPS captions with a yellow keyword → FFmpeg mux →
-automated QC gates.
+### The town builds itself. Just don't answer the knock.
 
-The default path runs headless on a Linux CPU machine: **no GPU, no
-Roblox Studio, no manual GUI steps.** If you have a suitable graphics
-card, an optional full-resolution Eevee path is documented below. The
-intended operator is an AI agent (Muse):
-a human gives the episode idea and approvals, the agent does the
-research, build, render, QC, and delivery end to end.
+**TownForge is an autonomous pipeline for vertical (1080×1920)
+blocky-town horror story Shorts** — the "In This Town" formula: a town
+rule in the first three seconds, a funny mundane detail, a test, a
+near-catch, and a final-line twist that loops back to the hook.
 
-Episode 1, **"The Red Streetlights"** (40s): Leo and Maya stay out too
-late, the streetlights turn red early, and something outside knocks
-exactly like Maya. *"If that's me outside, why is it wearing my shoe?"*
+Give it a rule and it forges the whole episode:
 
-> 🌐 **Website / visual guide:** enable GitHub Pages from `/docs` and
-> open `docs/index.html` — hero, how it works, setup steps, Ep1 v7
-> specs, credits, and FAQ in one page.
+> **script → local TTS narration → true 3D blocky scenes → word-timed
+> ALL-CAPS captions → procedural score + CC0 foley → FFmpeg mux →
+> automated QC gates → finished Short**
+
+**Built and operated end to end by Muse**, an AI agent. A human gives
+the episode idea and the approvals; Muse researches and deep-checks
+external repositories, builds, renders, inspects frames itself, runs
+QC, and delivers with before/after comparisons and honest limits. The
+default path runs headless on a Linux CPU machine — **no GPU, no
+Roblox Studio, no manual GUI steps, no human render hand-off.** If you
+have a suitable graphics card, an optional full-resolution Eevee path
+is documented below.
+
+**Episode 1, "The Red Streetlights" (40s, v7):** Leo and Maya stay out
+too late, the streetlights turn red twenty minutes early, and
+something outside knocks exactly like Maya. *"Leo, if that's me
+outside, why is it wearing my shoe?"* — see the
+[Episode 1 showcase](#episode-1-showcase--the-red-streetlights-v7).
+
+**Yes, we stole from other projects — legally.** TownForge was
+assembled by deep-checking dozens of public repositories (license,
+safety, CPU feasibility) and cherry-picking only what survived:
+kuorwel's character kit, town-story-engine dressing, laSenu's craft
+rules, viewgum's script/music system, CC0 props and foley, and two
+local narrator engines. Nothing is vendored here; every piece is
+credited with its license in
+[Cherry-picked components](#cherry-picked-components--what-we-stole-and-credited)
+and [ATTRIBUTION.md](ATTRIBUTION.md). In the same spirit, the custom
+**TownForge License v1.0** expressly lets you steal from us: use,
+edit, copy files and snippets, distribute, and sell — commercial
+included — just keep the license and attribution notice.
+
+> 🌐 **Website:** [r4yan2wavy.github.io/TownForge](https://r4yan2wavy.github.io/TownForge/)
+> — project intro, Episode 1, cherry-picked components, setup, GPU
+> guide, license, and FAQ in one page (source: `docs/index.html`).
 
 ---
 
 ## Table of contents
 
-1. [How it works](#how-it-works)
-2. [Repository layout](#repository-layout)
-3. [Prerequisites](#prerequisites)
-4. [Setup, step by step](#setup-step-by-step)
-5. [Making an episode](#making-an-episode)
-6. [Render on your own GPU](#render-on-your-own-gpu)
-7. [Autonomous operation with Muse](#autonomous-operation-with-muse)
-8. [Episode 1 showcase — "The Red Streetlights" (v7)](#episode-1-showcase--the-red-streetlights-v7)
-9. [Troubleshooting](#troubleshooting)
-10. [What's not included](#whats-not-included-by-design)
-11. [Licenses & credits](#licenses--credits)
+1. [Cherry-picked components](#cherry-picked-components--what-we-stole-and-credited)
+2. [How it works](#how-it-works)
+3. [Repository layout](#repository-layout)
+4. [Prerequisites](#prerequisites)
+5. [Setup, step by step](#setup-step-by-step)
+6. [Making an episode](#making-an-episode)
+7. [Render on your own GPU](#render-on-your-own-gpu)
+8. [Autonomous operation with Muse](#autonomous-operation-with-muse)
+9. [Episode 1 showcase — "The Red Streetlights" (v7)](#episode-1-showcase--the-red-streetlights-v7)
+10. [Troubleshooting](#troubleshooting)
+11. [What's not included](#whats-not-included-by-design)
+12. [Licenses & credits](#licenses--credits)
 
 ---
+
+## Cherry-picked components — what we stole, and credited
+
+TownForge is a cherry-pick build. Dozens of public repositories were
+deep-checked first (license, safety, CPU feasibility — static
+inspection, nothing run blind); only the pieces below survived.
+**None of it is vendored in this repository** — fetch each component
+from upstream under its own license. "Kind" is honest about what was
+actually incorporated: **code** we run, **assets** that appear in
+episodes, or **knowledge** (rules/structure we reimplemented).
+
+| Component | What we took | Kind | License |
+|---|---|---|---|
+| [kuorwel/Roblox-shorts-kit](https://github.com/kuorwel/Roblox-shorts-kit) | Blender R6 staging, acting/walk/run, Kokoro narration wiring (Voice A) — the character backbone | Code | MIT |
+| [CocajolaOffical/town-story-engine](https://github.com/CocajolaOffical/town-story-engine) | Clothing/ground/ambience approach. Bundled Roblox clothing stays under Roblox terms — video use only, **not redistributed here** | Code + assets | MIT (code) |
+| [laSenu/roblox-in-this-town](https://github.com/laSenu/roblox-in-this-town) | Craft rules: drawn face set & dosing, arm-grip rules, street continuation, hook QA. Studio pipeline not used | Knowledge | See upstream |
+| [viewgum/in-this-town-story-skill](https://github.com/viewgum/in-this-town-story-skill) | Script structure, rule test, six-cue music layout, 264 wpm pace. Credit: ViewGum | Knowledge | CC BY 4.0 |
+| [kayquer/kit-cidade-lowpoly](https://github.com/kayquer/kit-cidade-lowpoly) | City props dressing Ep1 (houses, bus stop, cars, shops, park), converted to vertex colors | Assets | CC0 1.0 |
+| [constructive-io/media-engine-library-foley](https://github.com/constructive-io/media-engine-library-foley) | Night ambience, knocks, heartbeat, footsteps, thunder, re-cued to narration | Assets | CC0 1.0 |
+| [ServeurpersoCom/qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) + Qwen3-TTS weights | Voice B narrator engine (built from source) + model (downloaded separately) | Code | MIT / Apache 2.0 |
+| Kokoro TTS | Voice A narrator | Code | Apache 2.0 |
+| Kenney audio · ambientCG · BigSoundBank · DejaVu Sans | Earlier SFX, ground textures, whoosh, caption font | Assets | CC0 / CC0 / royalty-free / open |
+| **TownForge originals** | Outline-hull characters, fake-practical night kit, caption pop/verifier, punch-ins, procedural score/SFX synth, QC gates, resumable render queue, compare sheets | Ours | TownForge License v1.0 |
+
+Full detail: [ATTRIBUTION.md](ATTRIBUTION.md) ·
+[`docs/LICENSE-MANIFEST-ep1-v7.md`](docs/LICENSE-MANIFEST-ep1-v7.md) ·
+props/foley manifests with hashes in `docs/`.
 
 ## How it works
 
