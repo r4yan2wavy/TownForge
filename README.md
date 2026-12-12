@@ -32,7 +32,7 @@ exactly like Maya. *"If that's me outside, why is it wearing my shoe?"*
 5. [Making an episode](#making-an-episode)
 6. [Render on your own GPU](#render-on-your-own-gpu)
 7. [Autonomous operation with Muse](#autonomous-operation-with-muse)
-8. [Episode 1 v7 — reference specs](#episode-1-v7--reference-specs)
+8. [Episode 1 showcase — "The Red Streetlights" (v7)](#episode-1-showcase--the-red-streetlights-v7)
 9. [Troubleshooting](#troubleshooting)
 10. [What's not included](#whats-not-included-by-design)
 11. [Licenses & credits](#licenses--credits)
@@ -533,7 +533,72 @@ no curl|bash installers, licenses manifested per episode. The Eevee
 section above is for people rendering TownForge on their own GPU;
 Muse remains the builder/operator of the autonomous pipeline.
 
-## Episode 1 v7 — reference specs
+## Episode 1 showcase — "The Red Streetlights" (v7)
+
+> **Town rule:** if the streetlights turn red, lock your door and never
+> answer a knock.
+
+Leo and Maya stay out too late — and the streetlights turn red twenty
+minutes early. They sprint home, kill the lights, and hold their breath
+while something outside knocks on the door *exactly* like Maya. Then it
+speaks in her voice. The final line loops straight back to the hook:
+
+> *"Leo, if that's me outside, why is it wearing my shoe?"*
+
+**▶ Watch / download:** the finished video is **not stored in this
+repository** (no video files in git history). It is distributed as a
+GitHub Release download instead:
+[github.com/r4yan2wavy/TownForge/releases](https://github.com/r4yan2wavy/TownForge/releases)
+— attach `in-this-town-ep1-v7.mp4` to a release (e.g. `v7.0-ep1`) and
+link it here. Until a release is published, this section is the
+placeholder for that download.
+
+### What's in the v7 cut
+
+- **Voice B narration** — qwentts.cpp (built from source, MIT) running
+  Qwen3-TTS weights (Apache 2.0), speaker "aiden", blind-tested straight
+  into v7. 176 words at 264 wpm, exactly 40.000 s. Shot cuts, captions,
+  punch-ins, and audio cues were all re-derived from the new word
+  timings (shifts up to 0.69 s vs. the previous voice).
+- **Outline-hull characters** — inverted-hull shells (0.03 world units,
+  Workbench backface culling) on Leo and Maya so the blocky characters
+  pop day and night, Roblox-style, at zero shader cost.
+- **Fake-practical night look** — lamp halos, translucent light pools
+  and wet streaks that swap red at the snap, warm/cool lit windows,
+  blue distance haze, moon-window glow and a warm under-door strip
+  inside. All faked, because Workbench ignores real lights/shaders.
+- **CC0 city props** — kit-cidade-lowpoly dressing (houses, bus stop,
+  cars, shops, park trees/bench/fountain) converted to vertex colors
+  for Workbench; 556 frames re-rendered for the dressed shots.
+- **CC0 foley + procedural score** — constructive-io foley re-cued to
+  voice B (crickets cut at red, knocks synced to the door shake,
+  heartbeat, footsteps, thunder, door) layered over the six-cue
+  procedural mix (heartbeat 74→102 bpm, risers, stingers, fluorescent
+  hum dying, whisper under the outside voice), ducked under narration.
+- **Captions & edit** — 72 ALL-CAPS chunks, yellow keyword, pop
+  animation (115%→100% over 60 ms), punch-in zooms at the red lights,
+  the knock, and the cliffhanger (returning to 1.0× for the loop).
+- **QC gates PASS** — specs, loudness, black/frozen frames, and caption
+  coverage/drift checked automatically before shipping.
+
+### How Episode 1 was made (summary)
+
+1. **Script** — town rule + deadline in the first 3 seconds, proof,
+   plan, escalation, test, near-catch, final-line twist cliffhanger
+   looping to the hook ([`episodes/ep1/script.txt`](episodes/ep1/script.txt)).
+2. **Narration** — local TTS (voice B above) → `voice.wav` +
+   `words.json` word timings; captions/cuts/cues derive from timings.
+3. **Scenes** — true 3D blocky characters in Blender Workbench,
+   headless, 540×960, drawn expression faces, outline hulls,
+   fake-practical night kit, CC0 prop dressing.
+4. **Render** — resumable numbered frames (965 verified), lanczos
+   upscale to 1080×1920, punch-ins and grade, captions burned last.
+5. **Audio** — six-cue procedural music/SFX + CC0 foley stems,
+   sidechain-ducked under the voice, two-pass loudnorm to −15 LUFS.
+6. **QC + delivery** — automated gates (below), before/after compare
+   sheet, honest-limits notes, MP4 attached as a Release download.
+
+### Reference specs
 
 | Spec | Value |
 |---|---|
@@ -545,7 +610,12 @@ Muse remains the builder/operator of the autonomous pipeline.
 | Frames | 965 verified (540×960 Workbench → lanczos upscale) |
 | QC | PASS — no black/frozen frames (mono audio warning only) |
 
-Full build notes: [`docs/ep1-v7-notes.md`](docs/ep1-v7-notes.md).
+Honest limits: half-res softness on the CPU path, mild ring banding on
+flat walls from the glow discs, props read at frame edges in tight
+portrait framing. Full build notes:
+[`docs/ep1-v7-notes.md`](docs/ep1-v7-notes.md) ·
+[`docs/voice-b-notes.md`](docs/voice-b-notes.md) ·
+[`docs/LICENSE-MANIFEST-ep1-v7.md`](docs/LICENSE-MANIFEST-ep1-v7.md).
 
 ## Troubleshooting
 

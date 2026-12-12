@@ -368,11 +368,45 @@ blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -a</code></pre>
 </section>
 
 <section id="ep1">
-  <h2>Episode 1 — <span class="k">The Red Streetlights</span></h2>
-  <p class="sub">Leo and Maya stay out too late. The streetlights turn red
-  twenty minutes early. Something outside knocks exactly like Maya — while
-  Maya is standing right beside him.</p>
+  <h2>Episode 1 showcase — <span class="k">The Red Streetlights</span></h2>
+  <p class="sub"><b>Town rule:</b> if the streetlights turn red, lock your
+  door and never answer a knock. Leo and Maya stay out too late — and the
+  streetlights turn red twenty minutes early. They sprint home, kill the
+  lights, and hold their breath while something outside knocks exactly
+  like Maya, then speaks in her voice.</p>
   <p class="quote">“Leo, if that's me outside, why is it wearing my shoe?”</p>
+  <p class="sub">▶ <b>Watch / download:</b> the finished video is not stored
+  in the repository — it ships as a
+  <a href="https://github.com/r4yan2wavy/TownForge/releases">GitHub Release
+  download</a> (<code>in-this-town-ep1-v7.mp4</code>). Until a release is
+  published, this is the placeholder for that link.</p>
+  <div class="grid">
+    <div class="card"><h3>🎙 Voice B narration</h3>
+      <p>qwentts.cpp built from source running Qwen3-TTS, speaker “aiden”,
+      blind-tested into v7. 176 words, 264 wpm, exactly 40.000s — cuts,
+      captions, punch-ins and cues all re-derived from its word timings.</p></div>
+    <div class="card"><h3>🧱 Outline-hull characters</h3>
+      <p>Inverted-hull shells with backface culling on Leo and Maya, drawn
+      expression faces, fake-practical night glow: lamp halos, light pools
+      and wet streaks swapping red at the snap, lit windows, haze.</p></div>
+    <div class="card"><h3>🌃 CC0 props + foley</h3>
+      <p>kit-cidade-lowpoly city dressing (houses, bus stop, cars, shops,
+      park) and constructive-io CC0 foley — crickets cutting at red, knocks
+      synced to the door shake, heartbeat, thunder — ducked under the voice.</p></div>
+    <div class="card"><h3>💬 Captions, edit, QC</h3>
+      <p>72 ALL-CAPS chunks, yellow keyword, pop animation, punch-ins at the
+      red lights / knock / cliffhanger. Automated QC gates
+      <span class="pass">PASS</span>: specs, loudness, black/frozen frames,
+      caption drift ≤5 ms.</p></div>
+  </div>
+  <h3 style="margin:26px 0 10px">How Episode 1 was made</h3>
+  <div class="flow">
+    <span>📝 Script: rule → test → cliffhanger</span><i>→</i>
+    <span>🎙 Voice B + word timings</span><i>→</i>
+    <span>🧱 Workbench scenes, 965 frames</span><i>→</i>
+    <span>🎧 Six-cue mix + CC0 foley</span><i>→</i>
+    <span>💬 Captions last</span><i>→</i><span>✅ QC → Release</span>
+  </div>
   <table>
     <tr><th>Spec</th><th>Ep1 v7 (voice B)</th></tr>
     <tr><td>Duration / size</td><td>40.000s · 18.66 MB (≤20 MB target)</td></tr>
