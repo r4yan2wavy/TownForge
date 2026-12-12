@@ -6,8 +6,10 @@ Shorts** — script → local TTS narration → Blender Workbench 3D scenes
 word-timed ALL-CAPS captions with a yellow keyword → FFmpeg mux →
 automated QC gates.
 
-It runs headless on a Linux CPU machine: **no GPU, no Roblox Studio,
-no manual GUI steps.** The intended operator is an AI agent (Muse):
+The default path runs headless on a Linux CPU machine: **no GPU, no
+Roblox Studio, no manual GUI steps.** If you have a suitable graphics
+card, an optional full-resolution Eevee path is documented below. The
+intended operator is an AI agent (Muse):
 a human gives the episode idea and approvals, the agent does the
 research, build, render, QC, and delivery end to end.
 
@@ -28,11 +30,12 @@ exactly like Maya. *"If that's me outside, why is it wearing my shoe?"*
 3. [Prerequisites](#prerequisites)
 4. [Setup, step by step](#setup-step-by-step)
 5. [Making an episode](#making-an-episode)
-6. [Autonomous operation with Muse](#autonomous-operation-with-muse)
-7. [Episode 1 v7 — reference specs](#episode-1-v7--reference-specs)
-8. [Troubleshooting](#troubleshooting)
-9. [What's not included](#whats-not-included-by-design)
-10. [Licenses & credits](#licenses--credits)
+6. [Render on your own GPU](#render-on-your-own-gpu)
+7. [Autonomous operation with Muse](#autonomous-operation-with-muse)
+8. [Episode 1 v7 — reference specs](#episode-1-v7--reference-specs)
+9. [Troubleshooting](#troubleshooting)
+10. [What's not included](#whats-not-included-by-design)
+11. [Licenses & credits](#licenses--credits)
 
 ---
 
@@ -98,10 +101,10 @@ Key ideas that make CPU-only work:
 
 | Requirement | Notes |
 |---|---|
-| Linux (x86-64) | Developed on a 4-core / 8 GB RAM CPU VM, **no GPU** |
+| Linux, Windows, or macOS | Default path: multi-core CPU, **no GPU required**. Optional Eevee path: a supported discrete GPU (see VRAM tiers below) |
 | Python 3.11+ | Plus `Pillow`, `numpy`; `faster-whisper` for word alignment |
 | FFmpeg | With `libx264`, `aac`, `ass`/`subtitles`, `loudnorm`, `ebur128` |
-| Blender | Headless Workbench rendering; no GUI needed |
+| Blender | Headless Workbench for the CPU path; a desktop graphics session is recommended for Eevee |
 | CMake + C++ compiler | Only for building qwentts.cpp (voice B) from source |
 | ~3 GB free disk | TTS models (~860 MB) + frames + renders |
 | Git | To fetch upstream kits/assets |
@@ -241,6 +244,267 @@ python3 tools/verify_captions.py --help
 8. **Compare.** `episodes/ep1/make_compare.py` builds before/after
    frame sheets so every version change is visible, not claimed.
 
+
+## Render on your own GPU
+
+TownForge's default CPU/Workbench path is the autonomous baseline.
+If you are running it yourself and have a supported graphics card,
+you can render the same staged scenes with **Blender Eevee at native
+1080×1920**. This unlocks real materials, lights, shadows, emissive
+surfaces, volumetrics, and compositor glow. It is optional: narration,
+captions, audio, muxing, and QC stay exactly the same.
+
+> Eevee is not a one-click quality switch. Workbench scenes often use
+> flat colors, vertex colors, and fake glow geometry. Those assets
+> still need Eevee-ready materials and lights, or the GPU render can
+> look darker and flatter than the CPU version.
+
+### Workbench CPU vs. Eevee GPU
+
+|  | Workbench CPU (default) | Eevee GPU (optional) |
+|---|---|---|
+| Resolution | 540×960, lanczos-upscaled | Native 1080×1920 |
+| Materials/shaders | Ignored; flat/vertex color | Principled/toon/emissive shader nodes |
+| Lighting | Fake halos, pools, windows, haze | Real world, sun, point, spot, and area lights |
+| Shadows | Faked/contact-style tricks | Real shadow maps |
+| Glow | Translucent geometry | Emissive surfaces + compositor glare |
+| Setup | Headless and predictable | Driver + graphics-context dependent |
+| Best for | Autonomous batches and modest hardware | Final-quality renders on your own machine |
+
+### VRAM tiers
+
+These are practical starting points for stylized, low-poly town
+scenes—not guarantees. Texture size, transparent objects, shadow
+lights, volumetrics, and other apps using the GPU matter as much as
+the headline VRAM number.
+
+| GPU memory | Suggested starting point |
+|---|---|
+| Integrated graphics or under 4 GB | Try 540×960 or 720×1280 first; 16–32 render samples; ray tracing off; few shadow-casting lights; 1K textures; simplify background props |
+| 4–6 GB discrete GPU | Native 1080×1920 is a reasonable test for low-poly scenes; 32–64 samples; ray tracing off or low; sparse volumetrics; keep textures and transparent layers controlled |
+| 8 GB discrete GPU | Comfortable full-res starting tier; 64 samples; moderate ray tracing/volumetrics; selective 2K textures |
+| 12 GB or more | More headroom for samples, shadows, volumetrics, and larger sets; consider split frame ranges only after measuring VRAM use |
+
+Eevee uses one GPU for a render; extra cards do not combine into one
+faster Eevee frame. A faster card mainly helps if the scene fits in
+memory and the CPU can prepare each frame quickly enough.
+
+### Step 1: update and verify the GPU
+
+1. Install a current Blender release and your GPU vendor's current
+   stable driver.
+2. On a laptop or hybrid-graphics desktop, set Blender to use the
+   discrete/high-performance GPU in the operating system or vendor
+   control panel.
+3. Open Blender and confirm in **Edit → Preferences → System** and/or
+   the viewport/render log that Blender sees the intended GPU—not an
+   integrated GPU or a software renderer such as llvmpipe.
+4. Eevee renders through Blender's graphics API. Selecting a Cycles
+   compute device does **not** configure Eevee, so do not debug Eevee
+   by changing Cycles CUDA/HIP/Metal/oneAPI settings.
+
+Render one representative still before converting a whole episode.
+Eevee needs a working graphics context: a normal desktop session is
+the safest option. Headless Linux may work with EGL depending on the
+Blender build and driver; a display-less SSH session commonly fails
+even when the same scene renders locally.
+
+### Step 2: duplicate the scene and switch engines
+
+Keep the known-good Workbench file untouched. Save a GPU copy, then:
+
+1. **Render Properties → Render Engine → Eevee**.
+2. **Output Properties:** 1080×1920, 100%, 24 fps.
+3. **Output:** PNG, RGB (or RGBA only if you truly composite alpha),
+   numbered frames such as `frames_gpu/frame_####`.
+4. Turn **Film → Transparent** off for normal full-frame episodes.
+5. Start with the settings below. Labels vary slightly by Blender
+   version.
+
+| Setting | Draft/test | Final starting point | Notes |
+|---|---:|---:|---|
+| Render samples | 16–32 | 64 | Raise only if edges/reflections still shimmer |
+| Ray tracing | Off | Off or low | Test cost/benefit on night exteriors first |
+| Shadows | On | On | Limit how many lights cast shadows |
+| Volumetrics | Off or very sparse | Scene-dependent | Fog is often the first major slowdown |
+| Motion blur | Off | Optional | Test against captions/punch-ins; it can soften fast cuts |
+| Color management | AgX or Standard | Pick per look | Standard is punchier; AgX rolls off highlights more gently |
+| Compositor | Off for material tests | Glare for bloom | Add glow after exposure is correct |
+
+Do not enable every quality feature at once. Establish a clean,
+correctly exposed frame first, then add ray tracing, volumetrics,
+and glare one at a time so you know what caused a slowdown or artifact.
+
+### Step 3: convert materials
+
+Workbench color does not automatically become a good Eevee material.
+
+- **Characters/clothing:** use Principled BSDF with the clothing/face
+  texture in **Base Color**. Start around roughness `0.55–0.85` for
+  cloth/plastic-looking blocky surfaces; avoid mirror-like specular
+  unless the object is meant to be glossy.
+- **Vertex-colored props:** add a **Color Attribute** node and connect
+  it to Principled BSDF **Base Color**. Without that node, converted
+  CC0 props may render grey or white.
+- **Windows, lamps, signs:** use an Emission shader or Principled
+  emission controls. Keep emission strength moderate and let the
+  compositor Glare node create bloom; extreme emission clips to white.
+- **Toon shaders:** now possible, but test them on faces and clothing
+  before adopting one. A toon ramp that looks good on a house can
+  flatten a face or destroy the yellow-keyword caption contrast.
+- **Transparent fake-glow planes:** disable or greatly reduce the old
+  halo/pool/haze geometry once real lights exist. Keeping both usually
+  causes double glow, visible discs, and transparency sorting errors.
+- **Textures:** pack or relink external textures before batch
+  rendering, and check **File → External Data → Report Missing Files**.
+
+### Step 4: light the night for real
+
+A reliable starting rig for a TownForge street scene:
+
+1. **World:** very dark blue, low strength, so unlit areas are not
+   pure black.
+2. **Moon/key light:** one dim blue Sun or large Area light for shape
+   and readable faces.
+3. **Streetlights:** warm Point or Spot lights at lamp heads. Enable
+   shadows only on the lights that need to ground characters/props.
+4. **Windows/practicals:** emissive materials first; add actual
+   lights only where they must spill onto nearby geometry.
+5. **Red-light beat:** keyframe lamp color and energy from warm to
+   red on the exact narration/caption anchor. Keep faces readable—
+   horror works better when the audience can still see the reaction.
+6. **Interior:** cool window light plus one warm practical, with an
+   under-door strip only if it still reads at phone size.
+
+Judge exposure at 100% and at phone size. If blacks crush, raise the
+world/fill slightly before raising every lamp; if highlights clip,
+lower emission and use gentler glare.
+
+### Step 5: keep the outline, retune it
+
+The inverted-hull outline still works in Eevee and is usually cheaper
+and more consistent than Freestyle for this style.
+
+- Hull material: near-black, mostly unlit/emissive-looking.
+- Enable **Backface Culling** on the hull material.
+- Disable hull shadow casting/receiving where your Blender version
+  exposes those controls.
+- Start around `0.015–0.03` world units and inspect close-ups at
+  native resolution. Full-res frames often need a thinner hull than
+  the half-res CPU render.
+- If the hull fills the character, check face orientation and
+  backface culling before changing thickness.
+
+### Step 6: test frames and benchmark
+
+Render stills from the hardest shots, not the easiest: a wide night
+street, a face close-up, the red-light snap, a sprint/motion shot,
+and an interior. Check:
+
+- faces and clothing are readable;
+- lamp/window highlights are not clipped;
+- transparent objects sort correctly;
+- outlines are even and do not blob at joints;
+- shadows ground the characters without acne or peter-panning;
+- captions will still contrast against the brightest background.
+
+Then render 10–30 consecutive frames and time the whole command,
+including Blender startup and scene loading. Multiply by the episode
+frame count before committing. A single still is not a benchmark.
+
+### Step 7: batch-render frames
+
+From a desktop terminal, render one test frame:
+
+```bash
+blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -f 1
+```
+
+Render a frame range or the full animation:
+
+```bash
+# Frames 1-240
+blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -s 1 -e 240 -a
+
+# Full scene frame range
+blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -a
+```
+
+If you want the engine/resolution enforced by script rather than
+saved in the `.blend`, use a small setup script. This selects Eevee
+without hard-coding one Blender version's engine identifier:
+
+```python
+# gpu_render_setup.py
+import bpy
+
+scene = bpy.context.scene
+engine_ids = {
+    item.identifier
+    for item in scene.render.bl_rna.properties["engine"].enum_items
+}
+scene.render.engine = (
+    "BLENDER_EEVEE" if "BLENDER_EEVEE" in engine_ids
+    else "BLENDER_EEVEE_NEXT"
+)
+scene.render.resolution_x = 1080
+scene.render.resolution_y = 1920
+scene.render.resolution_percentage = 100
+scene.render.fps = 24
+if hasattr(scene.eevee, "taa_render_samples"):
+    scene.eevee.taa_render_samples = 64
+```
+
+```bash
+blender -b scene.blend --python gpu_render_setup.py \
+  -o //frames_gpu/frame_ -F PNG -a
+```
+
+For long episodes, split work into resumable ranges and keep the
+numbered PNGs. You can run multiple Blender processes on separate
+ranges, but each process duplicates the scene in VRAM and competes
+for CPU/RAM—start with one process, watch memory, and only then try
+two. Never point two processes at the same output frames.
+
+### Step 8: mux and QC as usual
+
+Feed the native 1080×1920 Eevee frames into the existing mux path and
+skip the lanczos upscale step. Punch-ins, grade, captions-last order,
+loudnorm, and QC gates do not change:
+
+```bash
+python3 tools/qc_gates.py final.mp4 \
+  --captions captions.ass --words words.json \
+  --expect-duration 40 --max-size-mb 20
+```
+
+Build a Workbench-vs-Eevee frame sheet before replacing a known-good
+episode. If the sharper render pushes the file over your size target,
+adjust delivery encoding (for example CRF) rather than re-rendering.
+
+### GPU troubleshooting
+
+| Symptom | Likely cause / fix |
+|---|---|
+| Blender uses integrated graphics or llvmpipe | Set Blender to the discrete/high-performance GPU in OS/vendor settings; update drivers; verify the render log |
+| Black frame in Eevee | No world/light contribution, wrong camera, missing textures, or materials not converted from Workbench colors |
+| Crash, freeze, or out-of-memory | Lower resolution/samples, disable ray tracing/volumetrics, reduce texture size and transparent layers, close other GPU apps, render fewer parallel processes |
+| Headless render fails but GUI works | Eevee needs a graphics context; use a desktop session or a supported EGL setup instead of display-less SSH |
+| Scene looks washed out or too dark | Fix world/fill/exposure first; compare AgX vs. Standard; do not compensate only with stronger lamps |
+| Double glow or visible halo discs | Old fake-practical geometry is still enabled alongside real lights/emission/glare |
+| Transparent objects pop or sort wrongly | Reduce stacked transparent planes; check material blend/transparency settings for your Blender version |
+| Outline is too thick or fills the body | Enable backface culling, check normals, disable hull shadows, retune thickness at native resolution |
+| Shadows flicker or crawl | Reduce shadow-casting lights, raise samples, adjust shadow bias/resolution controls, avoid tiny lights at grazing angles |
+| GPU render is still slow | CPU scene preparation, volumetrics, many shadow lights, high samples, huge textures, or PNG compression may dominate; profile one feature at a time |
+| Props are grey | Vertex colors exist but no Color Attribute node feeds Principled Base Color |
+| Missing textures only in batch mode | Relink/pack external data and use paths that exist on the render machine |
+
+Cycles is available on many GPUs, but it is not TownForge's
+recommended GPU path: for stylized blocky Shorts, Eevee normally gives
+the useful lighting/shader unlock at far lower render cost. Use
+Cycles only if you specifically want path-traced realism and have
+benchmarked the time.
+
 ## Autonomous operation with Muse
 
 TownForge was built to be operated by an AI agent — specifically
@@ -263,9 +527,11 @@ the human only gives direction and approvals. The working loop:
    limits, and stops at the agreed scope (e.g. no Episode 2 until
    Episode 1 is liked).
 
-Rules that keep autonomy safe: no GPU/laptop hand-offs (the human
-never has to render anything), no credentials/cookies, no unlicensed
-assets, no curl|bash installers, licenses manifested per episode.
+Rules that keep autonomy safe: the default path never requires a
+human render hand-off, no credentials/cookies, no unlicensed assets,
+no curl|bash installers, licenses manifested per episode. The Eevee
+section above is for people rendering TownForge on their own GPU;
+Muse remains the builder/operator of the autonomous pipeline.
 
 ## Episode 1 v7 — reference specs
 
@@ -285,8 +551,8 @@ Full build notes: [`docs/ep1-v7-notes.md`](docs/ep1-v7-notes.md).
 
 | Symptom | Fix |
 |---|---|
-| Characters look flat / no glow | Expected in Workbench — shaders/lights are ignored. Use the fake-practical kit (halos, pools, haze), not Eevee lights. |
-| Render takes forever | You're probably in Eevee/Cycles on CPU (~40 s/frame). Switch to Workbench, half-res. |
+| Characters look flat / no glow | Expected in Workbench — shaders/lights are ignored. Use the fake-practical kit, or follow [Render on your own GPU](#render-on-your-own-gpu) and convert materials/lights for Eevee. |
+| Render takes forever | Eevee/Cycles without a suitable GPU can be extremely slow. Use Workbench half-res, or verify Eevee is actually using your discrete GPU. |
 | Outline hull fills the character | Enable Workbench backface culling; hull thickness ~0.03 world units. |
 | Captions drift after voice swap | Rebuild captions/cuts/cues from the new `words.json`; never reuse the old voice's timings. |
 | qwentts build fails on BLAS | Build CPU-only without BLAS: plain `cmake -DCMAKE_BUILD_TYPE=Release`, target `qwen-tts`. |

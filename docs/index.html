@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TownForge — Autonomous Blocky-Town Horror Shorts Pipeline</title>
-<meta name="description" content="TownForge: script to finished 1080x1920 horror Short, rendered headless on CPU. No GPU, no Roblox Studio, no manual GUI steps. Operated autonomously by Muse.">
+<meta name="description" content="TownForge: script to finished 1080x1920 horror Short. CPU Workbench by default, optional full-res Eevee on your own GPU. Operated autonomously by Muse.">
 <style>
 :root{
   --bg:#070a14; --bg2:#0b1020; --panel:#101830; --panel2:#141d3d;
@@ -104,7 +104,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:38px 0 52px;colo
 
 <nav><div class="wrap">
   <span class="logo">Town<span class="dot">Forge</span></span>
-  <a href="#how">How it works</a><a href="#setup">Setup</a>
+  <a href="#how">How it works</a><a href="#setup">Setup</a><a href="#gpu">GPU render</a>
   <a href="#ep1">Episode 1</a><a href="#credits">Credits</a><a href="#faq">FAQ</a>
   <span class="spacer"></span>
   <a href="https://github.com/r4yan2wavy/TownForge">GitHub ↗</a>
@@ -116,14 +116,14 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:38px 0 52px;colo
   </div>
   <h1>Town<span class="forge">Forge</span></h1>
   <p class="tag">Script in. Finished horror Short out. An autonomous pipeline
-  for vertical blocky-town story videos — rendered headless on CPU.</p>
+  for vertical blocky-town story videos — CPU by default, full-res Eevee on your own GPU if you want it.</p>
   <div class="rule">Town rule: if the streetlights turn <b>red</b>, lock your door and never answer a knock.</div>
   <div class="cta">
     <a class="btn" href="#setup">Set it up step by step</a>
     <a class="btn ghost" href="https://github.com/r4yan2wavy/TownForge">View the repo</a>
   </div>
   <div class="badges">
-    <span class="badge"><b>No GPU</b> · 4-core CPU</span>
+    <span class="badge"><b>No GPU required</b> · optional Eevee</span>
     <span class="badge"><b>No Roblox Studio</b></span>
     <span class="badge"><b>No manual GUI steps</b></span>
     <span class="badge">Operated by <b>Muse</b>, the AI agent</span>
@@ -144,14 +144,15 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:38px 0 52px;colo
     <span>💬 Captions</span><i>→</i><span>🎬 FFmpeg mux</span><i>→</i><span>✅ QC gates</span>
   </div>
   <div class="grid">
-    <div class="card"><span class="n">1</span><h3>Workbench, not Eevee</h3>
+    <div class="card"><span class="n">1</span><h3>Workbench by default</h3>
       <p>Workbench ignores shaders and lights, so night glow is faked: lamp
-      halos, light pools, wet streaks, lit windows, haze sheets. Eevee on CPU
-      measured ~40s/frame — 10+ hours per video. Workbench: tens of minutes.</p></div>
+      halos, light pools, wet streaks, lit windows, haze sheets. That keeps
+      the autonomous path predictable without a GPU. Have one? The optional
+      Eevee path below unlocks the real thing.</p></div>
     <div class="card"><span class="n">2</span><h3>Half-res + upscale</h3>
-      <p>Frames render at 540×960 and lanczos-upscale to 1080×1920. Softer
-      than a GPU render — the accepted cost of full autonomy. CPU AI
-      upscaling benchmarked at ~282 min/video and was rejected.</p></div>
+      <p>CPU frames render at 540×960 and lanczos-upscale to 1080×1920.
+      Softer than native resolution — the accepted cost of the autonomous
+      baseline. On your own GPU, render native 1080×1920 and skip the upscale.</p></div>
     <div class="card"><span class="n">3</span><h3>Outline-hull characters</h3>
       <p>An inverted-hull shell with backface culling makes blocky characters
       pop day and night, Roblox-style, at zero shader cost.</p></div>
@@ -236,6 +237,136 @@ python3 tools/build_foley_stems.py --help</code></pre></div>
   </div>
 </section>
 
+
+<section id="gpu">
+  <h2>Render on <span class="k">your own GPU</span></h2>
+  <p class="sub">Optional, public, and bring-your-own-hardware: keep the
+  autonomous CPU/Workbench baseline, or render the same scenes in Blender
+  Eevee at native 1080×1920 for real materials, lights, shadows, emissive
+  windows, volumetrics, and compositor glow. Narration, captions, audio,
+  muxing, and QC do not change.</p>
+  <p class="quote">Eevee is not a one-click quality switch — convert the
+  materials and lights, or the GPU render can look flatter than Workbench.</p>
+
+  <table>
+    <tr><th>Path</th><th>Workbench CPU (default)</th><th>Eevee GPU (optional)</th></tr>
+    <tr><td>Resolution</td><td>540×960 → lanczos upscale</td><td>Native 1080×1920</td></tr>
+    <tr><td>Look</td><td>Flat/vertex color, fake glow</td><td>Shader nodes, real lights/shadows, emissive + glare</td></tr>
+    <tr><td>Setup</td><td>Headless, predictable</td><td>Driver + graphics context dependent</td></tr>
+    <tr><td>Best for</td><td>Autonomous batches, modest hardware</td><td>Final quality on your own machine</td></tr>
+  </table>
+
+  <h3 style="margin:34px 0 12px">VRAM starting tiers</h3>
+  <table>
+    <tr><th>GPU memory</th><th>Start here</th></tr>
+    <tr><td>Integrated / under 4 GB</td><td>540×960 or 720×1280 · 16–32 samples · ray tracing off · 1K textures · few shadow lights</td></tr>
+    <tr><td>4–6 GB discrete</td><td>Test native 1080×1920 · 32–64 samples · ray tracing off/low · sparse volumetrics</td></tr>
+    <tr><td>8 GB discrete</td><td>Comfortable full-res tier · 64 samples · moderate ray tracing/volumetrics · selective 2K textures</td></tr>
+    <tr><td>12 GB+</td><td>Headroom for samples/shadows/volumes; split ranges only after measuring VRAM</td></tr>
+  </table>
+  <p class="sub" style="margin-top:16px">Texture size, transparency, shadow
+  lights, volumetrics, and other GPU apps matter as much as the VRAM number.
+  Eevee uses one GPU per render — extra cards do not combine into one frame.</p>
+
+  <div class="steps">
+    <div class="step"><h3>Verify Blender sees the right GPU</h3>
+      <p>Update Blender and your GPU driver. On hybrid-graphics machines, set
+      Blender to the discrete/high-performance GPU. Confirm in Preferences →
+      System and/or the render log that Blender is not using integrated
+      graphics or a software renderer such as llvmpipe. Eevee uses Blender's
+      graphics API — changing Cycles CUDA/HIP/Metal/oneAPI settings does not
+      configure Eevee. A desktop session is safest; display-less SSH often
+      fails because Eevee needs a graphics context.</p></div>
+
+    <div class="step"><h3>Duplicate the scene, switch to Eevee</h3>
+      <p>Keep the known-good Workbench file untouched. In the GPU copy:
+      Render Engine → <b>Eevee</b>; output <b>1080×1920, 100%, 24 fps</b>;
+      PNG numbered frames; Film Transparent off for normal episodes.
+      Start at <b>32 samples</b> for tests and <b>64</b> for finals, ray
+      tracing off/low, shadows on, volumetrics sparse, motion blur optional.
+      Compare AgX vs. Standard color management — Standard is punchier,
+      AgX rolls off highlights more gently. Add features one at a time.</p></div>
+
+    <div class="step"><h3>Convert materials — this is the shader unlock</h3>
+      <p>Characters/clothing: Principled BSDF, texture into Base Color,
+      roughness about <code>0.55–0.85</code>. Vertex-colored props: connect a
+      <b>Color Attribute</b> node to Base Color or they may render grey.
+      Windows/lamps/signs: emissive materials plus a compositor Glare node
+      for bloom. Toon shaders are now possible — test faces and clothing
+      before adopting one. Disable or reduce the old fake halo/pool/haze
+      geometry once real lights exist, or you get double glow and visible
+      discs. Relink/pack textures and check for missing files.</p></div>
+
+    <div class="step"><h3>Light the night for real</h3>
+      <p>Dark-blue low-strength World so blacks are not pure black; one dim
+      blue moon/key light for readable faces; warm Point/Spot streetlights
+      with shadows only where grounding matters; emissive windows first,
+      real spill lights only where needed. Keyframe lamp color/energy to red
+      on the exact narration anchor — and keep faces readable. Judge
+      exposure at 100% and at phone size.</p></div>
+
+    <div class="step"><h3>Keep the outline, retune it</h3>
+      <p>The inverted hull still works in Eevee: near-black material,
+      <b>Backface Culling</b> on, hull shadows off where available, thickness
+      around <code>0.015–0.03</code> world units. Native resolution often
+      wants a thinner hull than the half-res CPU render. If it fills the
+      character, check normals and backface culling before thickness.</p></div>
+
+    <div class="step"><h3>Test the hardest frames, then benchmark</h3>
+      <p>Render stills first: wide night street, face close-up, red-light
+      snap, sprint, interior. Check clipped highlights, crushed blacks,
+      transparency sorting, outline blobbing, shadow acne, and caption
+      contrast. Then time 10–30 consecutive frames including Blender startup
+      and extrapolate — one still is not a benchmark.</p>
+      <pre><code>blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -f 1</code></pre></div>
+
+    <div class="step"><h3>Batch-render resumable ranges</h3>
+      <pre><code># Frames 1-240
+blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -s 1 -e 240 -a
+
+# Full scene range
+blender -b scene_gpu.blend -o //frames_gpu/frame_ -F PNG -a</code></pre>
+      <p>Keep numbered PNGs so a crash resumes instead of restarting.
+      Parallel Blender processes duplicate the scene in VRAM — start with
+      one, watch memory, then try two on separate ranges. Never point two
+      processes at the same output frames.</p></div>
+
+    <div class="step"><h3>Mux native frames, QC as usual</h3>
+      <p>Skip the lanczos upscale; punch-ins, grade, captions-last,
+      loudnorm, and QC gates stay the same. Compare Workbench vs. Eevee
+      frame sheets before replacing a known-good episode.</p>
+      <pre><code>python3 tools/qc_gates.py final.mp4 \
+  --captions captions.ass --words words.json \
+  --expect-duration 40 --max-size-mb 20</code></pre></div>
+  </div>
+
+  <h3 style="margin:38px 0 16px">GPU troubleshooting</h3>
+  <details><summary>Blender uses integrated graphics / llvmpipe</summary>
+    <p>Set Blender to the discrete/high-performance GPU in OS/vendor
+    settings, update drivers, and verify the render log names the intended
+    GPU.</p></details>
+  <details><summary>Black frame, crash, or out of memory</summary>
+    <p>Black usually means no world/light contribution, wrong camera,
+    missing textures, or unconverted materials. For crashes/OOM: lower
+    resolution/samples, disable ray tracing and volumetrics, shrink
+    textures and transparent layers, close other GPU apps, and run fewer
+    parallel processes.</p></details>
+  <details><summary>GUI works, headless fails</summary>
+    <p>Eevee needs a graphics context. Use a desktop session or a supported
+    EGL setup instead of display-less SSH.</p></details>
+  <details><summary>Double glow, sorting pops, grey props</summary>
+    <p>Old fake-glow geometry is probably still enabled beside real
+    lights/emission/glare. Reduce stacked transparent planes. Grey props
+    usually mean vertex colors exist but no Color Attribute node feeds
+    Principled Base Color.</p></details>
+  <details><summary>Still slow on a good GPU</summary>
+    <p>CPU scene preparation, volumetrics, many shadow-casting lights, high
+    samples, huge textures, or PNG compression may dominate. Profile by
+    disabling one feature at a time. Cycles is not the recommended path
+    here — Eevee gives the lighting/shader unlock at far lower cost for
+    stylized blocky Shorts.</p></details>
+</section>
+
 <section id="ep1">
   <h2>Episode 1 — <span class="k">The Red Streetlights</span></h2>
   <p class="sub">Leo and Maya stay out too late. The streetlights turn red
@@ -273,17 +404,17 @@ python3 tools/build_foley_stems.py --help</code></pre></div>
 <section id="faq">
   <h2>FAQ</h2>
   <p class="sub">The honest answers, including the limits.</p>
-  <details><summary>Why not Eevee / real lighting and shaders?</summary>
-    <p>The render machine has no GPU. Eevee on CPU measured ~40 seconds per
-    frame — over 10 hours for one 40s video. Blender Workbench ignores
-    shaders and lights entirely, so TownForge fakes the night look with
-    halos, light pools, lit windows, and haze. If autonomous GPU access
-    ever exists, the shader/lighting work unlocks instantly.</p></details>
+  <details><summary>Why is Workbench the default if Eevee looks better?</summary>
+    <p>Workbench keeps the autonomous pipeline predictable on CPU-only
+    machines: it ignores shaders and lights, so TownForge fakes the night
+    look with halos, light pools, lit windows, and haze. If you have a
+    suitable GPU, follow <a href="#gpu">Render on your own GPU</a> for
+    native-resolution Eevee with real materials and lighting.</p></details>
   <details><summary>Why is it softer than Roblox Studio?</summary>
-    <p>Frames render at half resolution (540×960) and upscale. CPU AI
-    upscaling was benchmarked honestly — ~17.7s/frame, about 282 minutes
-    per video — and rejected. Softness is the price of the human never
-    having to render anything.</p></details>
+    <p>The default CPU path renders at half resolution (540×960) and
+    upscales; CPU AI upscaling was benchmarked and rejected as too slow.
+    The optional GPU path renders native 1080×1920 in Eevee and skips the
+    upscale entirely.</p></details>
   <details><summary>Is a fresh clone turnkey?</summary>
     <p>Not quite, by design: upstream kits, TTS weights (~860 MB), and
     Roblox-terms clothing assets are not vendored. Setup steps 3–5 fetch
@@ -309,7 +440,7 @@ python3 tools/build_foley_stems.py --help</code></pre></div>
 
 <footer><div class="wrap">
   <p><b style="color:var(--ink)">TownForge</b> — autonomous blocky-town horror
-  Shorts, forged on CPU by Muse. ·
+  Shorts — CPU by default, Eevee on your GPU if you want it. Built and operated by Muse. ·
   <a href="https://github.com/r4yan2wavy/TownForge">GitHub</a> ·
   <a href="https://github.com/r4yan2wavy/TownForge/blob/main/README.md">Full setup guide</a> ·
   <a href="https://github.com/r4yan2wavy/TownForge/blob/main/ATTRIBUTION.md">Attribution</a></p>
