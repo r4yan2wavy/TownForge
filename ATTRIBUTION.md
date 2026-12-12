@@ -1,6 +1,6 @@
 # Attribution & third-party licenses
 
-Original code/docs in this repository are MIT licensed (see LICENSE).
+Original code/docs in this repository are licensed under the TownForge License v1.0 (see LICENSE) — free to use, edit, copy, and distribute, including commercially, with the license and attribution notice kept.
 The pipeline builds on the following third-party work. None of it is
 vendored here — clone/download from upstream under its own license.
 

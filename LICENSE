@@ -1,25 +1,190 @@
-MIT License
+TOWNFORGE LICENSE
+Version 1.0
 
 Copyright (c) 2026 r4yan2wavy
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+======================================================================
+PREAMBLE
+======================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This TownForge License (the "License") governs the use, copying,
+modification, and distribution of the original code and documentation
+in this repository (the "Work"). By exercising any right granted
+under this License, You accept and agree to be bound by its terms.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The intent of this License is simple: You may use and edit the Work
+in any way You want, subject only to the notice condition in
+Article 4 and the limitations stated herein.
 
-Note: this license covers only the original code and documentation in this
-repository. Third-party components listed in ATTRIBUTION.md remain under
-their own licenses.
+======================================================================
+ARTICLE 1 — DEFINITIONS
+======================================================================
+
+1.1  "Work" means the original software, scripts, documentation,
+     configuration, and other original material in this repository
+     that is offered under this License.
+
+1.2  "Licensor" means the copyright holder named above.
+
+1.3  "You" (or "Your") means any individual or legal entity
+     exercising rights granted under this License.
+
+1.4  "Derivative Work" means any work based upon, adapted from,
+     modified from, or incorporating all or part of the Work.
+
+1.5  "Third-Party Components" means software, assets, models, data,
+     or other material not authored as part of the Work, whether or
+     not referenced, fetched, or used by the Work.
+
+======================================================================
+ARTICLE 2 — GRANT OF RIGHTS
+======================================================================
+
+2.1  General Grant. Subject to Article 4, the Licensor hereby grants
+     You a perpetual, worldwide, royalty-free, irrevocable,
+     non-exclusive license to use, run, copy, reproduce, modify,
+     adapt, translate, merge, publish, distribute, publicly display,
+     publicly perform, sublicense, rent, lease, lend, and sell copies
+     of the Work and Derivative Works, in whole or in part, for any
+     purpose whatsoever, including commercial purposes.
+
+2.2  Freedom to Edit. You may edit, rewrite, restructure, extend,
+     reduce, or otherwise change the Work in any way You want. No
+     approval from the Licensor is required for any modification.
+
+2.3  Copying and Snippets Expressly Permitted. For the avoidance of
+     doubt, copying files, portions of files, individual functions,
+     and code snippets from the Work into Your own projects — in
+     ordinary language, "stealing" the code — is expressly allowed
+     under this License. You may copy a single line, a snippet, a
+     file, or the entire repository, with or without modification,
+     and use it in open-source, closed-source, personal, or
+     commercial projects, subject only to Article 4.
+
+2.4  Sublicensing. You may sublicense the rights granted herein,
+     including under different terms for Your Derivative Works,
+     provided the notice condition in Article 4 is satisfied for the
+     portions of the Work included therein.
+
+2.5  No Fee. No royalty, fee, or other payment is owed to the
+     Licensor for any exercise of the rights granted herein.
+
+======================================================================
+ARTICLE 3 — OWNERSHIP
+======================================================================
+
+3.1  The Licensor retains all copyright and other rights in the Work
+     not expressly granted under this License.
+
+3.2  You own the copyright in Your original modifications and
+     Derivative Works, subject to the Licensor's rights in the
+     underlying Work and to Article 4.
+
+======================================================================
+ARTICLE 4 — CONDITIONS
+======================================================================
+
+4.1  Notice. All copies or substantial portions of the Work, and any
+     Derivative Work that incorporates a substantial portion of the
+     Work, must include (a) the copyright notice above, (b) a copy
+     of or a clear reference to this License, and (c) attribution to
+     the TownForge project and its Licensor in a reasonable manner
+     (for example, in a LICENSE, NOTICE, README, or credits file).
+
+4.2  Snippets. For isolated short snippets copied under Section 2.3
+     that do not constitute a substantial portion of the Work, the
+     notice in Section 4.1 may be satisfied by attribution in a
+     credits, notice, or documentation file in Your project.
+
+4.3  No Implied Endorsement. You may not use the Licensor's name,
+     the TownForge name, or the names of contributors to endorse or
+     promote Derivative Works without prior written permission,
+     except for the attribution required by this Article.
+
+======================================================================
+ARTICLE 5 — THIRD-PARTY COMPONENTS
+======================================================================
+
+5.1  This License covers only the original Work. Third-Party
+     Components remain under their own respective licenses and
+     terms, which are not altered by this License. See
+     ATTRIBUTION.md for the components used by this project.
+
+5.2  Nothing in this License grants any right in any Third-Party
+     Component, asset, model, trademark, or platform content,
+     including any Roblox asset or content, which must be obtained
+     and used under its owner's own terms.
+
+======================================================================
+ARTICLE 6 — NO AFFILIATION
+======================================================================
+
+6.1  TownForge is an unofficial, independent project. It is not
+     affiliated with, sponsored by, or endorsed by Roblox
+     Corporation. "Roblox" is a trademark of Roblox Corporation.
+
+======================================================================
+ARTICLE 7 — DISCLAIMER OF WARRANTY
+======================================================================
+
+7.1  THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+     WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+     TITLE, AND NON-INFRINGEMENT.
+
+7.2  The Licensor makes no representation that the Work is free of
+     defects, suitable for any particular use, or compliant with
+     the terms of any third-party platform.
+
+======================================================================
+ARTICLE 8 — LIMITATION OF LIABILITY
+======================================================================
+
+8.1  IN NO EVENT SHALL THE LICENSOR OR ANY CONTRIBUTOR BE LIABLE
+     FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
+     ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF,
+     OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN
+     THE WORK, INCLUDING ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+     EXEMPLARY, OR CONSEQUENTIAL DAMAGES, EVEN IF ADVISED OF THE
+     POSSIBILITY OF SUCH DAMAGES.
+
+8.2  You assume all risk arising from Your use, modification, and
+     distribution of the Work and any Derivative Work.
+
+======================================================================
+ARTICLE 9 — TERMINATION
+======================================================================
+
+9.1  This License terminates automatically if You materially breach
+     Article 4 and fail to cure such breach within thirty (30) days
+     after becoming aware of it.
+
+9.2  Upon termination, You must cease distribution of the Work and
+     Derivative Works incorporating it until the breach is cured,
+     whereupon the rights granted herein are reinstated.
+
+9.3  Articles 5, 6, 7, and 8 survive termination.
+
+======================================================================
+ARTICLE 10 — GOVERNING PROVISIONS
+======================================================================
+
+10.1 Severability. If any provision of this License is held invalid
+     or unenforceable, the remaining provisions continue in full
+     force and effect.
+
+10.2 Entire Agreement. This License constitutes the entire agreement
+     between You and the Licensor concerning the Work and supersedes
+     any prior understanding regarding its licensing.
+
+10.3 Amendments. The Licensor may publish future versions of this
+     License. Unless otherwise stated, a copy of the Work received
+     under a given version remains governed by that version.
+
+10.4 Interpretation. Headings and article titles are for convenience
+     only and do not affect interpretation. "Including" means
+     "including without limitation."
+
+======================================================================
+END OF TOWNFORGE LICENSE v1.0
+======================================================================

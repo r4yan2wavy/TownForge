@@ -573,7 +573,7 @@ Full build notes: [`docs/ep1-v7-notes.md`](docs/ep1-v7-notes.md).
 
 ## Licenses & credits
 
-Original code in this repo: **MIT** (see [LICENSE](LICENSE)).
+Original code in this repo: **TownForge License v1.0** (see [LICENSE](LICENSE)) — use, edit, copy snippets, distribute, and sell freely, commercial included; just keep the license + attribution notice.
 Third-party components keep their own licenses — full table in
 [ATTRIBUTION.md](ATTRIBUTION.md) and per-episode detail in
 [`docs/LICENSE-MANIFEST-ep1-v7.md`](docs/LICENSE-MANIFEST-ep1-v7.md).
