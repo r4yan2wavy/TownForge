@@ -230,7 +230,7 @@ python3 tools/verify_captions.py --help
    exactly when the lights turn red). Mix: `episodes/ep1/build_audio.py`.
 6. **Mux.** Upscale → punch-in zooms on beats → grade → **captions
    last** → two-pass loudnorm (−15 LUFS, TP −1):
-   `episodes/ep1/mux_final.py`. Target ≤ 20 MB, 1080×1920, 24 fps.
+   `episodes/ep1/mux_final.py`. Target 1080×1920, 24 fps.
 7. **QC gate.** Nothing ships without passing:
 
    ```bash
@@ -602,7 +602,7 @@ placeholder for that download.
 
 | Spec | Value |
 |---|---|
-| Duration / size | 40.000 s, 18.66 MB (≤ 20 MB target) |
+| Duration / size | 40.000 s |
 | Video | 1080×1920, 24 fps, H.264 yuv420p, faststart |
 | Audio | AAC 48 kHz, −15.0 LUFS, TP −0.9 dBTP |
 | Narration | Voice B (qwentts "aiden"), 176 words, 264 wpm |
@@ -628,7 +628,6 @@ portrait framing. Full build notes:
 | qwentts build fails on BLAS | Build CPU-only without BLAS: plain `cmake -DCMAKE_BUILD_TYPE=Release`, target `qwen-tts`. |
 | Voice sounds stretched | `atempo` beyond ~×1.35 artifacts. Tighten pauses first, then stretch less. |
 | Props render grey in Workbench | GLB color is PBR material-only; bake baseColor → vertex colors (`tools/convert_glb_vertex_colors.py`). |
-| Final file > 20 MB | Re-encode delivery at crf 23 (master crf 19); check loudnorm pass didn't balloon bitrate. |
 | QC loudness FAIL | Two-pass loudnorm to −15 LUFS / TP −1; duck music/foley under voice instead of raising voice. |
 | Render died mid-batch | Just re-run — numbered frames resume; validate the full sequence before mux. |
 
@@ -655,3 +654,4 @@ Qwen3-TTS weights Apache 2.0 · Kokoro Apache 2.0.
 This is an unofficial fan-made pipeline, **not affiliated with or
 endorsed by Roblox Corporation**. Roblox is a trademark of Roblox
 Corporation.
+
