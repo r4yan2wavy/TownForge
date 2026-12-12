@@ -13,7 +13,7 @@ Give it a rule and it forges the whole episode:
 > ALL-CAPS captions → procedural score + CC0 foley → FFmpeg mux →
 > automated QC gates → finished Short**
 
-**Built and operated end to end by Muse**, an AI agent. A human gives
+**Built and operated end to end by Muse**, an AI agent — and other AI coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Aider, Cursor/Windsurf, Devin-like agents) can operate it too; see [AI agents that can operate TownForge](#ai-agents-that-can-operate-townforge). A human gives
 the episode idea and the approvals; Muse researches and deep-checks
 external repositories, builds, renders, inspects frames itself, runs
 QC, and delivers with before/after comparisons and honest limits. The
